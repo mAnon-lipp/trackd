@@ -9,16 +9,9 @@
 {% block body %}
     <div class="trackd-page">
         <header class="site-header">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="trackd diary">
-                <span class="brand-mark"><img src="{{ asset('images/home/record.svg') }}" alt=""></span>
-                <span>trackd</span>
-            </a>
+            {% include 'components/brand.html.twig' with {aria_label: 'trackd diary'} only %}
 
-            <form class="search-box search-form" action="{{ path('catalog_search') }}" method="get" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}">
-                <img src="{{ asset('images/home/search.svg') }}" alt="">
-                <input name="q" type="search" placeholder="Rechercher albums ou artistes…" aria-label="Rechercher albums ou artistes" autocomplete="off">
-                <div class="autocomplete-results" role="listbox"></div>
-            </form>
+            {% include 'components/search_form.html.twig' %}
 
             <nav class="public-nav" aria-label="Public navigation">
                 <a href={{ path('catalog_search') }}>Explore</a>
@@ -28,21 +21,13 @@
             </nav>
 
             <div class="account-actions">
-                <a class="diary-user nav-account" href="{{ path('app_profile') }}" aria-label="{{ profile_user.username ?: profile_user.userIdentifier }}">
-                    {% if profile_user.avatarUrl %}
-                        <img class="nav-avatar" src="{{ profile_user.avatarUrl }}" alt="">
-                    {% else %}
-                        {{ profile_user.username ?: profile_user.userIdentifier }}
-                    {% endif %}
-                </a>
+                {% include 'components/account_link.html.twig' with {account_user: profile_user} only %}
                 <a class="sign-in" href="{{ logout_path() }}">Log out</a>
             </div>
         </header>
 
         <main class="profile-content">
-            {% for message in app.flashes('success') %}
-                <div class="diary-success" role="status">{{ message }}</div>
-            {% endfor %}
+            {% include 'components/success_messages.html.twig' %}
 
             <section class="profile-header" aria-labelledby="profile-title">
                 {% if profile_user.avatarUrl %}
@@ -88,7 +73,10 @@
                     </div>
                 </div>
                 {% if favorite_entries is empty %}
-                    <div class="diary-empty"><p>No favorite albums yet.</p><span>Mark albums as favorites from your diary.</span></div>
+                    {% include 'components/empty_state.html.twig' with {
+                        title: 'No favorite albums yet.',
+                        message: 'Mark albums as favorites from your diary.'
+                    } only %}
                 {% else %}
                     <div class="profile-album-grid">
                         {% for entry in favorite_entries %}
@@ -114,7 +102,10 @@
                     </div>
                 </div>
                 {% if recent_entries is empty %}
-                    <div class="diary-empty"><p>No listening history yet.</p><span>Add an album to your diary to see it here.</span></div>
+                    {% include 'components/empty_state.html.twig' with {
+                        title: 'No listening history yet.',
+                        message: 'Add an album to your diary to see it here.'
+                    } only %}
                 {% else %}
                     <div class="profile-recent-list">
                         {% for entry in recent_entries %}

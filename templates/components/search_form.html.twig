@@ -1,0 +1,5 @@
+<form class="search-box search-form" action="{{ path('catalog_search') }}" method="get" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}">
+    <img src="{{ asset('images/home/search.svg') }}" alt="">
+    <input name="q" type="search" value="{{ search_query|default('') }}" placeholder="{{ search_placeholder|default('Rechercher albums ou artistes…') }}" aria-label="{{ search_aria_label|default('Rechercher albums ou artistes') }}" autocomplete="off">
+    <div class="autocomplete-results" role="listbox"></div>
+</form>

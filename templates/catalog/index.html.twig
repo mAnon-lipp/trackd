@@ -9,30 +9,21 @@
 {% block body %}
     <div class="trackd-page">
         <header class="site-header">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="trackd home">
-                <span class="brand-mark"><img src="{{ asset('images/home/record.svg') }}" alt=""></span>
-                <span>trackd</span>
-            </a>
-            <form class="search-box search-form" action="{{ path('catalog_search') }}" method="get" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}">
-                <img src="{{ asset('images/home/search.svg') }}" alt="">
-                <input name="q" type="search" value="{{ query }}" placeholder="Rechercher un album ou un artiste…" aria-label="Rechercher un album ou un artiste" autocomplete="off">
-                <div class="autocomplete-results" role="listbox"></div>
-            </form>
+            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
+            {% include 'components/search_form.html.twig' with {
+                search_query: query,
+                search_placeholder: 'Rechercher un album ou un artiste…',
+                search_aria_label: 'Rechercher un album ou un artiste'
+            } %}
             <nav class="public-nav" aria-label="Public navigation">
-                <a href={{ path('catalog_search') }}>Explore</a>
+                <a href={{ path('catalog_search') }}>Explorer</a>
                 {% if app.user %}
                     <a href="{{ path('app_diary') }}">Diary</a>
                 {% endif %}
             </nav>
             <div class="account-actions">
                 {% if app.user %}
-                    <a class="diary-user nav-account" href="{{ path('app_profile') }}" aria-label="{{ app.user.username ?: app.user.userIdentifier }}">
-                        {% if app.user.avatarUrl %}
-                            <img class="nav-avatar" src="{{ app.user.avatarUrl }}" alt="">
-                        {% else %}
-                            {{ app.user.username ?: app.user.userIdentifier }}
-                        {% endif %}
-                    </a>
+                    {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
                     <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
                 {% else %}
                     <a class="sign-in" href="{{ path('app_login') }}">Se connecter</a>
@@ -53,7 +44,10 @@
                 <button class="primary-button" type="submit">Filtrer</button>
             </form>
             {% if albums is empty %}
-                <div class="diary-empty"><p>Aucun album trouvé</p><span>Essayez un autre album, artiste, genre ou année.</span></div>
+                {% include 'components/empty_state.html.twig' with {
+                    title: 'Aucun album trouvé',
+                    message: 'Essayez un autre album, artiste, genre ou année.'
+                } only %}
             {% else %}
                 <div class="catalog-grid">
                     {% for album in albums %}

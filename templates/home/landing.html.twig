@@ -9,10 +9,7 @@
 {% block body %}
     <div class="trackd-page landing-page">
         <header class="site-header landing-header">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="trackd, accueil">
-                <span class="brand-mark"><img src="{{ asset('images/home/record.svg') }}" alt=""></span>
-                <span>trackd</span>
-            </a>
+            {% include 'components/brand.html.twig' with {aria_label: 'trackd, accueil'} only %}
             <nav class="public-nav landing-nav" aria-label="Navigation principale">
                 <a href="#concept">Le concept</a>
                 <a href="#community">La communauté</a>

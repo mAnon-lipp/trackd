@@ -9,19 +9,12 @@
 {% block body %}
     <div class="trackd-page">
         <header class="site-header">
-            <a class="brand" href="{{ path('app_home') }}" aria-label="trackd home">
-                <span class="brand-mark"><img src="{{ asset('images/home/record.svg') }}" alt=""></span>
-                <span>trackd</span>
-            </a>
+            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
 
-            <form class="search-box search-form" action="{{ path('catalog_search') }}" method="get" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}">
-                <img src="{{ asset('images/home/search.svg') }}" alt="">
-                <input name="q" type="search" placeholder="Rechercher albums ou artistes…" aria-label="Rechercher albums ou artistes" autocomplete="off">
-                <div class="autocomplete-results" role="listbox"></div>
-            </form>
+            {% include 'components/search_form.html.twig' %}
 
             <nav class="public-nav" aria-label="Public navigation">
-                <a href={{ path('catalog_search') }}>Explore</a>
+                <a href={{ path('catalog_search') }}>Explorer</a>
                 {% if app.user %}
                     <a href="{{ path('app_diary') }}">Diary</a>
                 {% endif %}
@@ -29,17 +22,11 @@
 
             <div class="account-actions">
                 {% if app.user %}
-                    <a class="diary-user nav-account" href="{{ path('app_profile') }}" aria-label="{{ app.user.username ?: app.user.userIdentifier }}">
-                        {% if app.user.avatarUrl %}
-                            <img class="nav-avatar" src="{{ app.user.avatarUrl }}" alt="">
-                        {% else %}
-                            {{ app.user.username ?: app.user.userIdentifier }}
-                        {% endif %}
-                    </a>
-                    <a class="sign-in" href="{{ logout_path() }}">Log out</a>
+                    {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
+                    <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
                 {% else %}
-                    <a class="sign-in" href="{{ path('app_login') }}">Sign in</a>
-                    <a class="sign-up" href="{{ path('app_register') }}">Sign up</a>
+                    <a class="sign-in" href="{{ path('app_login') }}">Se connecter</a>
+                    <a class="sign-up" href="{{ path('app_register') }}">Créer mon compte/a>
                 {% endif %}
             </div>
         </header>
@@ -103,7 +90,12 @@
                             </div>
                         </article>
                     {% endfor %}
-                    {% if community_reviews is empty %}<div class="diary-empty"><p>Aucun avis pour le moment</p><span>Les avis de la communauté apparaîtront ici.</span></div>{% endif %}
+                    {% if community_reviews is empty %}
+                        {% include 'components/empty_state.html.twig' with {
+                            title: 'Aucun avis pour le moment',
+                            message: 'Les avis de la communauté apparaîtront ici.'
+                        } only %}
+                    {% endif %}
                 </div>
             </section>
 
@@ -124,7 +116,12 @@
                             <p>{{ album.artist.name }}</p>
                         </article>
                     {% endfor %}
-                    {% if popular_albums is empty %}<div class="diary-empty"><p>Aucun album évalué pour le moment</p><span>Ajoutez une écoute pour alimenter le classement.</span></div>{% endif %}
+                    {% if popular_albums is empty %}
+                        {% include 'components/empty_state.html.twig' with {
+                            title: 'Aucun album évalué pour le moment',
+                            message: 'Ajoutez une écoute pour alimenter le classement.'
+                        } only %}
+                    {% endif %}
                 </div>
             </section>
         </main>

@@ -1,0 +1,7 @@
+<a class="diary-user nav-account" href="{{ path('app_profile') }}" aria-label="{{ account_user.username ?: account_user.userIdentifier }}">
+    {% if account_user.avatarUrl %}
+        <img class="nav-avatar" src="{{ account_user.avatarUrl }}" alt="">
+    {% else %}
+        {{ account_user.username ?: account_user.userIdentifier }}
+    {% endif %}
+</a>

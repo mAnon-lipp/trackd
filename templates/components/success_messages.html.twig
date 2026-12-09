@@ -1,0 +1,3 @@
+{% for message in app.flashes('success') %}
+    <div class="diary-success" role="status">{{ message }}</div>
+{% endfor %}

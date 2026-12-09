@@ -1,75 +1,11 @@
 {% extends '@EasyAdmin/layout.html.twig' %}
 
-{% block main %}
-    <style>
-        .admin-dashboard { max-width: 1400px; }
-        .admin-dashboard .welcome { margin-bottom: 1.5rem; }
-        .admin-dashboard .welcome h1 { margin-bottom: .35rem; }
-        .admin-dashboard .welcome p { color: var(--text-muted); margin: 0; }
-        .admin-dashboard .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .admin-dashboard .stat-card,
-        .admin-dashboard .dashboard-section {
-            background: var(--content-bg);
-            border: 1px solid var(--border-color);
-            border-radius: .5rem;
-            box-shadow: var(--box-shadow);
-        }
-        .admin-dashboard .stat-card {
-            display: block;
-            padding: 1.15rem;
-            color: inherit;
-            text-decoration: none;
-            transition: transform .15s ease, border-color .15s ease;
-        }
-        .admin-dashboard .stat-card:hover {
-            border-color: var(--link-color);
-            transform: translateY(-2px);
-        }
-        .admin-dashboard .stat-label {
-            color: var(--text-muted);
-            font-size: .85rem;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-        }
-        .admin-dashboard .stat-value {
-            display: block;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-top: .35rem;
-        }
-        .admin-dashboard .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
-        }
-        .admin-dashboard .dashboard-section { overflow: hidden; }
-        .admin-dashboard .section-header {
-            align-items: center;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem 1.25rem;
-        }
-        .admin-dashboard .section-header h2 { font-size: 1.1rem; margin: 0; }
-        .admin-dashboard .section-header a { font-size: .85rem; }
-        .admin-dashboard table { margin: 0; }
-        .admin-dashboard td, .admin-dashboard th { padding: .8rem 1.25rem; }
-        .admin-dashboard .muted { color: var(--text-muted); }
-        .admin-dashboard .empty { color: var(--text-muted); padding: 1.25rem; }
-        @media (max-width: 1100px) {
-            .admin-dashboard .stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-        @media (max-width: 800px) {
-            .admin-dashboard .stat-grid,
-            .admin-dashboard .dashboard-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+{% block configured_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin-dashboard.css') }}">
+{% endblock %}
 
+{% block main %}
     <div class="admin-dashboard">
         <div class="welcome">
             <h1>Tableau de bord</h1>
