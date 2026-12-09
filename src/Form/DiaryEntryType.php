@@ -15,6 +15,9 @@ use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 
+/**
+ * @extends AbstractType<Review>
+ */
 class DiaryEntryType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void

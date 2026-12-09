@@ -99,7 +99,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     public function getUserIdentifier(): string
     {
-        return (string) $this->email;
+        if ($this->email === null || $this->email === '') {
+            throw new \LogicException('User email must be set before requesting the user identifier.');
+        }
+
+        return $this->email;
     }
 
     /**

@@ -39,7 +39,7 @@ abstract class AbstractAppLoginFormAuthenticator extends AbstractLoginFormAuthen
         );
     }
 
-    final public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
+    final public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
     {
         if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
             if ($this->shouldRedirectToTargetPath($targetPath)) {

@@ -11,6 +11,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
+/**
+ * @extends AbstractCrudController<User>
+ */
 class UserCrudController extends AbstractCrudController
 {
     public function __construct(
@@ -43,6 +46,9 @@ class UserCrudController extends AbstractCrudController
         ];
     }
 
+    /**
+     * @param object $entityInstance
+     */
     public function persistEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         if (!$entityInstance instanceof User) {
@@ -53,6 +59,9 @@ class UserCrudController extends AbstractCrudController
         parent::persistEntity($entityManager, $entityInstance);
     }
 
+    /**
+     * @param object $entityInstance
+     */
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         if (!$entityInstance instanceof User) {

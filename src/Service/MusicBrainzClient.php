@@ -116,10 +116,6 @@ final class MusicBrainzClient
                 }
 
                 $data = $response->toArray();
-                if (!is_array($data)) {
-                    throw new \RuntimeException('MusicBrainz a retourné une réponse invalide.');
-                }
-
                 return $data;
             } catch (TransportExceptionInterface $exception) {
                 if ($attempt < self::MAX_ATTEMPTS) {

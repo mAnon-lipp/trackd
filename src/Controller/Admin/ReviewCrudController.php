@@ -13,6 +13,9 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 
+/**
+ * @extends AbstractCrudController<Review>
+ */
 class ReviewCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string
@@ -48,6 +51,9 @@ class ReviewCrudController extends AbstractCrudController
         ];
     }
 
+    /**
+     * @param object $entityInstance
+     */
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
         if (!$entityInstance instanceof Review) {

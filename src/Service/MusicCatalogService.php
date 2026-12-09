@@ -153,6 +153,9 @@ final class MusicCatalogService
         throw new \RuntimeException('MusicBrainz ne fournit pas de date de sortie exploitable.');
     }
 
+    /**
+     * @param array<string, mixed> $release
+     */
     private function extractGenre(array $release, ?string $fallbackGenre = null): string
     {
         $genres = [];
@@ -182,6 +185,7 @@ final class MusicCatalogService
     }
 
     /**
+     * @param array<string, mixed> $release
      * @return list<array{title: string, number: int, duration: int}>
      */
     private function extractTracks(array $release): array

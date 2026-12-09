@@ -6,6 +6,9 @@ use App\Entity\Genre;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * @extends AbstractCrudController<Genre>
+ */
 class GenreCrudController extends AbstractCrudController
 {
     public static function getEntityFqcn(): string

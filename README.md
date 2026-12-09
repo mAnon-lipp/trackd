@@ -68,6 +68,20 @@ docker compose exec php php bin/console app:seed-musicbrainz --limit=5
 
 La commande d'import contacte MusicBrainz ; ses requêtes sont volontairement espacées. Le conteneur PHP applique également les migrations au démarrage lorsqu'il détecte une base accessible.
 
+## Analyse statique avec PHPStan
+
+PHPStan et ses extensions Symfony/Doctrine sont installés comme dépendances de développement. La configuration analyse `src/` au niveau 6. Depuis la racine du projet, avec les conteneurs démarrés :
+
+```powershell
+docker compose exec php composer analyse
+```
+
+L'extension Symfony s'appuie sur le conteneur compilé en environnement `dev`. S'il n'existe pas encore, génère-le avant l'analyse :
+
+```powershell
+docker compose exec php php bin/console cache:warmup
+```
+
 ## Documentations officielles de référence
 
 - [Symfony](https://symfony.com/doc/current/)
