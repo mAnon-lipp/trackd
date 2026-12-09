@@ -37,6 +37,7 @@ class AlbumRepository extends ServiceEntityRepository
             ->leftJoin('album.artist', 'artist')
             ->leftJoin('album.genre', 'genre')
             ->addSelect('artist', 'genre')
+            ->andWhere('album.deletedAt IS NULL')
             ->orderBy('album.title', 'ASC')
             ->setMaxResults($limit);
 
@@ -56,8 +57,8 @@ class AlbumRepository extends ServiceEntityRepository
             $start = new \DateTimeImmutable(sprintf('%d-01-01', $year));
             $end = $start->modify('+1 year');
             $builder
-                ->andWhere('album.release_date >= :yearStart')
-                ->andWhere('album.release_date < :yearEnd')
+                ->andWhere('album.releaseDate >= :yearStart')
+                ->andWhere('album.releaseDate < :yearEnd')
                 ->setParameter('yearStart', $start)
                 ->setParameter('yearEnd', $end);
         }
@@ -73,6 +74,7 @@ class AlbumRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('album')
             ->leftJoin('album.artist', 'artist')
             ->addSelect('artist')
+            ->andWhere('album.deletedAt IS NULL')
             ->andWhere('(LOWER(album.title) LIKE LOWER(:query) OR LOWER(artist.name) LIKE LOWER(:query))')
             ->setParameter('query', '%' . trim($query) . '%')
             ->orderBy('album.title', 'ASC')
@@ -89,6 +91,7 @@ class AlbumRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('album')
             ->leftJoin('album.artist', 'artist')
             ->addSelect('artist')
+            ->andWhere('album.deletedAt IS NULL')
             ->andWhere('LOWER(album.title) LIKE LOWER(:query)')
             ->setParameter('query', '%' . trim($query) . '%')
             ->orderBy('album.title', 'ASC')
@@ -106,7 +109,8 @@ class AlbumRepository extends ServiceEntityRepository
             ->leftJoin('album.artist', 'artist')
             ->leftJoin('album.genre', 'genre')
             ->addSelect('artist', 'genre')
-            ->orderBy('album.created_at', 'DESC')
+            ->andWhere('album.deletedAt IS NULL')
+            ->orderBy('album.createdAt', 'DESC')
             ->addOrderBy('album.id', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -121,11 +125,12 @@ class AlbumRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('album')
             ->leftJoin('album.artist', 'artist')
             ->leftJoin('album.genre', 'genre')
-            ->innerJoin('album.reviews', 'review', 'WITH', 'review.deleted_at IS NULL')
+            ->innerJoin('album.reviews', 'review', 'WITH', 'review.deletedAt IS NULL')
             ->addSelect('artist', 'genre')
+            ->andWhere('album.deletedAt IS NULL')
             ->groupBy('album.id, artist.id, genre.id')
             ->orderBy('COUNT(review.id)', 'DESC')
-            ->addOrderBy('album.created_at', 'DESC')
+            ->addOrderBy('album.createdAt', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();

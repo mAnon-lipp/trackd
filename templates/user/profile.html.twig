@@ -66,20 +66,24 @@
                 {% else %}
                     <div class="profile-album-grid">
                         {% for entry in favorite_entries %}
-                            <a class="profile-album-card" href="{{ path('catalog_album_detail', {id: entry.albumId.id}) }}">
-                                {% if entry.albumId.coverUrl %}
+                        {% if entry.album.deletedAt is null %}
+                            <a class="profile-album-card" href="{{ path('catalog_album_detail', {id: entry.album.id}) }}">
+                        {% else %}
+                            <div class="profile-album-card">
+                        {% endif %}
+                                {% if entry.album.coverUrl %}
                                     {% include 'components/media_image.html.twig' with {
-                                        image_url: entry.albumId.coverUrl,
+                                        image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: '',
-                                        image_alt: entry.albumId.title ~ ' cover'
+                                        image_alt: entry.album.title ~ ' cover'
                                     } only %}
                                 {% else %}
                                     <div class="profile-album-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}
-                                <strong>{{ entry.albumId.title }}</strong>
-                                <span>{{ entry.albumId.artist.name }}</span>
-                            </a>
+                                <strong>{{ entry.album.title }}</strong>
+                                <span>{{ entry.album.artist.name }}</span>
+                            {% if entry.album.deletedAt is null %}</a>{% else %}</div>{% endif %}
                         {% endfor %}
                     </div>
                 {% endif %}
@@ -100,20 +104,24 @@
                 {% else %}
                     <div class="profile-recent-list">
                         {% for entry in recent_entries %}
-                            <a class="profile-recent-item" href="{{ path('catalog_album_detail', {id: entry.albumId.id}) }}">
-                                {% if entry.albumId.coverUrl %}
+                            {% if entry.album.deletedAt is null %}
+                                <a class="profile-recent-item" href="{{ path('catalog_album_detail', {id: entry.album.id}) }}">
+                            {% else %}
+                                <div class="profile-recent-item">
+                            {% endif %}
+                                {% if entry.album.coverUrl %}
                                     {% include 'components/media_image.html.twig' with {
-                                        image_url: entry.albumId.coverUrl,
+                                        image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: '',
-                                        image_alt: entry.albumId.title ~ ' cover'
+                                        image_alt: entry.album.title ~ ' cover'
                                     } only %}
                                 {% else %}
                                     <div class="profile-recent-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}
                                 <span class="profile-recent-details">
-                                    <strong>{{ entry.albumId.title }}</strong>
-                                    <small>{{ entry.albumId.artist.name }}</small>
+                                    <strong>{{ entry.album.title }}</strong>
+                                    <small>{{ entry.album.artist.name }}</small>
                                     <span class="profile-recent-rating" aria-label="{{ entry.rating }} out of 5 stars">
                                         {% for star in 1..5 %}<span class="{{ star <= entry.rating ? 'is-filled' : '' }}">★</span>{% endfor %}
                                         {% if entry.isFavorite %}<em>Favorite</em>{% endif %}
@@ -123,7 +131,7 @@
                                     {% endif %}
                                 </span>
                                 <time datetime="{{ entry.listenedAt|date('Y-m-d') }}">{{ entry.listenedAt|date('d M Y') }}</time>
-                            </a>
+                            {% if entry.album.deletedAt is null %}</a>{% else %}</div>{% endif %}
                         {% endfor %}
                     </div>
                 {% endif %}

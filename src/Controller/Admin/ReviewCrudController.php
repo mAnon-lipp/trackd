@@ -31,22 +31,22 @@ class ReviewCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            AssociationField::new('user_id')
+            AssociationField::new('user')
                 ->setDisabled(),
-            AssociationField::new('album_id')
+            AssociationField::new('album')
                 ->setDisabled(),
             IntegerField::new('rating'),
             TextareaField::new('comment'),
-            BooleanField::new('is_favorite'),
-            DateTimeField::new('listened_at')
+            BooleanField::new('isFavorite'),
+            DateTimeField::new('listenedAt')
                 ->hideOnForm(),
-            DateTimeField::new('created_at')
+            DateTimeField::new('createdAt')
                 ->hideOnForm(),
-            DateTimeField::new('updated_at')
+            DateTimeField::new('updatedAt')
                 ->hideOnForm(),
-            DateTimeField::new('deleted_at')
+            DateTimeField::new('deletedAt')
                 ->hideOnForm(),
-            TextareaField::new('deleted_by')
+            TextareaField::new('deletedBy')
                 ->hideOnForm(),
         ];
     }

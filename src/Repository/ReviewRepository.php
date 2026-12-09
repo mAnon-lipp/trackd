@@ -26,12 +26,13 @@ class ReviewRepository extends ServiceEntityRepository
     public function findRecentPublic(int $limit = 4): array
     {
         return $this->createQueryBuilder('review')
-            ->leftJoin('review.album_id', 'album')
+            ->leftJoin('review.album', 'album')
             ->leftJoin('album.artist', 'artist')
-            ->leftJoin('review.user_id', 'user')
+            ->leftJoin('review.user', 'user')
             ->addSelect('album', 'artist', 'user')
-            ->andWhere('review.deleted_at IS NULL')
-            ->orderBy('review.created_at', 'DESC')
+            ->andWhere('album.deletedAt IS NULL')
+            ->andWhere('review.deletedAt IS NULL')
+            ->orderBy('review.createdAt', 'DESC')
             ->addOrderBy('review.id', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -46,8 +47,8 @@ class ReviewRepository extends ServiceEntityRepository
         $summary = $this->createQueryBuilder('review')
             ->select('AVG(review.rating) AS rating_average')
             ->addSelect('COUNT(review.id) AS rating_count')
-            ->andWhere('review.album_id = :album')
-            ->andWhere('review.deleted_at IS NULL')
+            ->andWhere('review.album = :album')
+            ->andWhere('review.deletedAt IS NULL')
             ->andWhere('review.rating IS NOT NULL')
             ->setParameter('album', $album)
             ->getQuery()
@@ -69,7 +70,7 @@ class ReviewRepository extends ServiceEntityRepository
         }
 
         $query = $this->createUserEntriesQueryBuilder($user)
-            ->orderBy('review.listened_at', 'DESC')
+            ->orderBy('review.listenedAt', 'DESC')
             ->addOrderBy('review.id', 'DESC')
             ->getQuery()
             ->setFirstResult(($page - 1) * $pageSize)
@@ -84,7 +85,7 @@ class ReviewRepository extends ServiceEntityRepository
     public function findRecentForUser(User $user, int $limit = 4): array
     {
         return $this->createUserEntriesQueryBuilder($user)
-            ->orderBy('review.listened_at', 'DESC')
+            ->orderBy('review.listenedAt', 'DESC')
             ->addOrderBy('review.id', 'DESC')
             ->setMaxResults($limit)
             ->getQuery()
@@ -101,16 +102,16 @@ class ReviewRepository extends ServiceEntityRepository
         $newerFavorite = $this->getEntityManager()->createQueryBuilder()
             ->select('newer.id')
             ->from(Review::class, 'newer')
-            ->where('newer.user_id = review.user_id')
-            ->andWhere('newer.album_id = review.album_id')
-            ->andWhere('newer.is_favorite = true')
-            ->andWhere('(newer.listened_at > review.listened_at OR (newer.listened_at = review.listened_at AND newer.id > review.id))')
+            ->where('newer.user = review.user')
+            ->andWhere('newer.album = review.album')
+            ->andWhere('newer.isFavorite = true')
+            ->andWhere('(newer.listenedAt > review.listenedAt OR (newer.listenedAt = review.listenedAt AND newer.id > review.id))')
             ->getDQL();
 
         return $this->createUserEntriesQueryBuilder($user)
-            ->andWhere('review.is_favorite = true')
+            ->andWhere('review.isFavorite = true')
             ->andWhere('NOT EXISTS ('.$newerFavorite.')')
-            ->orderBy('review.listened_at', 'DESC')
+            ->orderBy('review.listenedAt', 'DESC')
             ->addOrderBy('review.id', 'DESC')
             ->getQuery()
             ->getResult();
@@ -119,13 +120,13 @@ class ReviewRepository extends ServiceEntityRepository
     private function createUserEntriesQueryBuilder(User $user): QueryBuilder
     {
         return $this->createQueryBuilder('review')
-            ->leftJoin('review.album_id', 'album')
+            ->leftJoin('review.album', 'album')
             ->addSelect('album')
             ->leftJoin('album.artist', 'artist')
             ->addSelect('artist')
             ->leftJoin('album.genre', 'genre')
             ->addSelect('genre')
-            ->andWhere('review.user_id = :user')
+            ->andWhere('review.user = :user')
             ->setParameter('user', $user);
     }
 

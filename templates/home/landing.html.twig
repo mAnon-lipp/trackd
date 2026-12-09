@@ -82,30 +82,30 @@
                     <div class="community-grid">
                         {% for review in community_reviews|slice(0, 4) %}
                             <article class="community-card">
-                                <a href="{{ path('catalog_album_detail', {id: review.albumId.id}) }}">
-                                    {% if review.albumId.coverUrl %}
+                                <a href="{{ path('catalog_album_detail', {id: review.album.id}) }}">
+                                    {% if review.album.coverUrl %}
                                         {% include 'components/media_image.html.twig' with {
-                                            image_url: review.albumId.coverUrl,
+                                            image_url: review.album.coverUrl,
                                             upload_directory: 'uploads/covers',
                                             image_class: 'community-cover',
-                                            image_alt: review.albumId.title
+                                            image_alt: review.album.title
                                         } only %}
                                     {% else %}
                                         <div class="community-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>
                                     {% endif %}
                                 </a>
                                 <div class="community-card-body">
-                                    <h3>{{ review.albumId.title }}</h3>
-                                    <p class="muted">{{ review.albumId.artist.name }}</p>
+                                    <h3>{{ review.album.title }}</h3>
+                                    <p class="muted">{{ review.album.artist.name }}</p>
                                     <div class="reviewer">
-                                        {% if review.userId.avatarUrl %}
+                                        {% if review.user.avatarUrl %}
                                             {% include 'components/media_image.html.twig' with {
-                                                image_url: review.userId.avatarUrl,
+                                                image_url: review.user.avatarUrl,
                                                 upload_directory: 'uploads/avatars',
                                                 image_alt: ''
                                             } only %}
                                         {% else %}<span aria-hidden="true">●</span>{% endif %}
-                                        <span>{{ review.userId.username }}</span>
+                                        <span>{{ review.user.username }}</span>
                                         <time>{{ review.createdAt|date('d/m/Y') }}</time>
                                     </div>
                                     <div class="mini-rating" aria-label="{{ review.rating }} sur 5">

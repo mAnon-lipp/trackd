@@ -41,8 +41,8 @@ class UserCrudController extends AbstractCrudController
                     'Administrateur' => 'ROLE_ADMIN',
                 ])
                 ->allowMultipleChoices(),
-            DateTimeField::new('created_at'),
-            DateTimeField::new('cgu_validated_at'),
+            DateTimeField::new('createdAt'),
+            DateTimeField::new('cguValidatedAt'),
         ];
     }
 

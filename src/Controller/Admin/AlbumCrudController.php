@@ -3,6 +3,7 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Album;
+use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
@@ -28,14 +29,23 @@ class AlbumCrudController extends AbstractCrudController
             AssociationField::new('genre')
                 ->autocomplete(),
             TextField::new('label'),
-            ImageField::new('cover_url')
+            ImageField::new('coverUrl')
                 ->setUploadDir('public/uploads/covers')
                 ->setBasePath('uploads/covers')
                 ->setUploadedFileNamePattern('[slug]-[uuid].[extension]'),
-            DateTimeField::new('release_date'),
-            DateTimeField::new('created_at')
+            DateTimeField::new('releaseDate'),
+            DateTimeField::new('createdAt')
                 ->hideOnForm(),
+            DateTimeField::new('deletedAt', 'Archivé le')
+                ->setRequired(false),
         ];
+    }
+
+    public function deleteEntity(EntityManagerInterface $entityManager, object $entityInstance): void
+    {
+        $entityInstance->setDeletedAt(new \DateTimeImmutable());
+        $entityManager->flush();
+        $this->addFlash('success', 'Album archivé.');
     }
 
     public function createEntity(string $entityFqcn): object

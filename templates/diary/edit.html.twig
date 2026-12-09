@@ -28,8 +28,8 @@
                 <div class="diary-edit-layout">
                     <div class="diary-edit-main">
                         <div class="diary-entry-details">
-                            <h2>{{ entry.albumId.title }}</h2>
-                            <p class="diary-readonly">{{ entry.albumId.artist.name }} · Listened on {{ entry.listenedAt|date('d/m/Y') }}</p>
+                            <h2>{{ entry.album.title }}</h2>
+                            <p class="diary-readonly">{{ entry.album.artist.name }} · Listened on {{ entry.listenedAt|date('d/m/Y') }}</p>
                         </div>
 
                         {{ form_start(diary_form, {attr: {class: 'diary-form diary-edit-form'}}) }}
@@ -59,13 +59,13 @@
                         {{ form_end(diary_form) }}
                     </div>
 
-                    {% if entry.albumId.coverUrl %}
+                    {% if entry.album.coverUrl %}
                         <aside class="diary-edit-cover">
                             {% include 'components/media_image.html.twig' with {
-                                image_url: entry.albumId.coverUrl,
+                                image_url: entry.album.coverUrl,
                                 upload_directory: 'uploads/covers',
                                 image_class: '',
-                                image_alt: entry.albumId.title ~ ' cover'
+                                image_alt: entry.album.title ~ ' cover'
                             } only %}
                         </aside>
                     {% endif %}

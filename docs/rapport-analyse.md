@@ -42,9 +42,9 @@ Dans `composer.json`, `easycorp/easyadmin-bundle` est requis avec `*`, alors que
 
 ### Suppression logique des avis
 
-`Review` porte `deleted_at` et certaines requêtes (`findRecentPublic`, `findMostReviewed`, `getRatingSummaryForAlbum`) excluent les avis supprimés. `paginateForUser`, `findRecentForUser` et `findFavoriteAlbumsForUser` ne le font pas ; le tableau d'administration compte aussi toutes les entrées. En outre, la sous-requête qui déduplique les favoris ne filtre pas les favoris supprimés : un avis supprimé plus récent peut donc empêcher l'affichage d'un favori plus ancien. Décider si les entrées supprimées doivent rester visibles pour leur propriétaire et dans les statistiques, puis appliquer la même règle à la requête principale et à sa sous-requête.
+`Review` porte `deletedAt` et certaines requêtes (`findRecentPublic`, `findMostReviewed`, `getRatingSummaryForAlbum`) excluent les avis supprimés. `paginateForUser`, `findRecentForUser` et `findFavoriteAlbumsForUser` ne le font pas ; le tableau d'administration compte aussi toutes les entrées. En outre, la sous-requête qui déduplique les favoris ne filtre pas les favoris supprimés : un avis supprimé plus récent peut donc empêcher l'affichage d'un favori plus ancien. Décider si les entrées supprimées doivent rester visibles pour leur propriétaire et dans les statistiques, puis appliquer la même règle à la requête principale et à sa sous-requête.
 
-`User` possède aussi `deleted_at`, `inactivated_at` et `verified_at`, mais leur présence dans l'entité ne suffit pas à garantir que les comptes correspondants sont exclus de la connexion ou des listes. Clarifier leur usage avant de complexifier la sécurité.
+`User` possède aussi `deletedAt`, `inactivatedAt` et `verifiedAt`, mais leur présence dans l'entité ne suffit pas à garantir que les comptes correspondants sont exclus de la connexion ou des listes. Clarifier leur usage avant de complexifier la sécurité.
 
 ### Précision des dates MusicBrainz
 
@@ -64,7 +64,7 @@ Le mot de passe du formulaire admin est facultatif. Lors de la création, `UserC
 
 ### Associations et suppression
 
-Plusieurs méthodes `remove...()` des entités mettent à `null` le côté propriétaire (`Review.user_id`, `Review.album_id`, `Track.album`, `Album.artist` ou `Album.genre`) alors que les jointures Doctrine correspondantes sont non nulles. Si ces méthodes sont appelées puis persistées, la base peut refuser la mise à jour. Elles ne sont pas utilisées par les contrôleurs actuels ; décider si retirer un élément signifie supprimer l'entité, interdire le retrait, ou rendre la relation nullable, puis aligner le mapping et le cycle de vie.
+Plusieurs méthodes `remove...()` des entités mettent à `null` le côté propriétaire (`Review.user`, `Review.album`, `Track.album`, `Album.artist` ou `Album.genre`) alors que les jointures Doctrine correspondantes sont non nulles. Si ces méthodes sont appelées puis persistées, la base peut refuser la mise à jour. Elles ne sont pas utilisées par les contrôleurs actuels ; décider si retirer un élément signifie supprimer l'entité, interdire le retrait, ou rendre la relation nullable, puis aligner le mapping et le cycle de vie.
 
 ### Complexité de l'exécution
 

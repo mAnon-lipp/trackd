@@ -40,33 +40,33 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $username = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $avatar_url = null;
+    private ?string $avatarUrl = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $bio = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $created_at = null;
+    private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $cgu_validated_at = null;
+    private ?\DateTimeImmutable $cguValidatedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $verified_at = null;
+    private ?\DateTimeImmutable $verifiedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $inactivated_at = null;
+    private ?\DateTimeImmutable $inactivatedAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $deleted_at = null;
+    private ?\DateTimeImmutable $deletedAt = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $deleted_by = null;
+    private ?string $deletedBy = null;
 
     /**
      * @var Collection<int, Review>
      */
-    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'user_id')]
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'user')]
     private Collection $reviews;
 
     public function __construct()
@@ -173,12 +173,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getAvatarUrl(): ?string
     {
-        return $this->avatar_url;
+        return $this->avatarUrl;
     }
 
-    public function setAvatarUrl(?string $avatar_url): static
+    public function setAvatarUrl(?string $avatarUrl): static
     {
-        $this->avatar_url = $avatar_url;
+        $this->avatarUrl = $avatarUrl;
 
         return $this;
     }
@@ -197,72 +197,72 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getCreatedAt(): ?\DateTimeImmutable
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeImmutable $created_at): static
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
-        $this->created_at = $created_at;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getCguValidatedAt(): ?\DateTimeImmutable
     {
-        return $this->cgu_validated_at;
+        return $this->cguValidatedAt;
     }
 
-    public function setCguValidatedAt(?\DateTimeImmutable $cgu_validated_at): static
+    public function setCguValidatedAt(?\DateTimeImmutable $cguValidatedAt): static
     {
-        $this->cgu_validated_at = $cgu_validated_at;
+        $this->cguValidatedAt = $cguValidatedAt;
 
         return $this;
     }
 
     public function getVerifiedAt(): ?\DateTimeImmutable
     {
-        return $this->verified_at;
+        return $this->verifiedAt;
     }
 
-    public function setVerifiedAt(?\DateTimeImmutable $verified_at): static
+    public function setVerifiedAt(?\DateTimeImmutable $verifiedAt): static
     {
-        $this->verified_at = $verified_at;
+        $this->verifiedAt = $verifiedAt;
 
         return $this;
     }
 
     public function getInactivatedAt(): ?\DateTimeImmutable
     {
-        return $this->inactivated_at;
+        return $this->inactivatedAt;
     }
 
-    public function setInactivatedAt(?\DateTimeImmutable $inactivated_at): static
+    public function setInactivatedAt(?\DateTimeImmutable $inactivatedAt): static
     {
-        $this->inactivated_at = $inactivated_at;
+        $this->inactivatedAt = $inactivatedAt;
 
         return $this;
     }
 
     public function getDeletedAt(): ?\DateTimeImmutable
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
-    public function setDeletedAt(?\DateTimeImmutable $deleted_at): static
+    public function setDeletedAt(?\DateTimeImmutable $deletedAt): static
     {
-        $this->deleted_at = $deleted_at;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }
 
     public function getDeletedBy(): ?string
     {
-        return $this->deleted_by;
+        return $this->deletedBy;
     }
 
-    public function setDeletedBy(?string $deleted_by): static
+    public function setDeletedBy(?string $deletedBy): static
     {
-        $this->deleted_by = $deleted_by;
+        $this->deletedBy = $deletedBy;
 
         return $this;
     }
@@ -279,7 +279,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if (!$this->reviews->contains($review)) {
             $this->reviews->add($review);
-            $review->setUserId($this);
+            $review->setUser($this);
         }
 
         return $this;
@@ -289,8 +289,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if ($this->reviews->removeElement($review)) {
             // set the owning side to null (unless already changed)
-            if ($review->getUserId() === $this) {
-                $review->setUserId(null);
+            if ($review->getUser() === $this) {
+                $review->setUser(null);
             }
         }
 

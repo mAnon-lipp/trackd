@@ -99,19 +99,19 @@
                                     <strong>{{ entry.listenedAt|date('d') }}</strong>
                                     <span>{{ entry.listenedAt|date('M Y') }}</span>
                                 </div>
-                                {% if entry.albumId.coverUrl %}
+                                {% if entry.album.coverUrl %}
                                     {% include 'components/media_image.html.twig' with {
-                                        image_url: entry.albumId.coverUrl,
+                                        image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: 'diary-entry-cover',
-                                        image_alt: entry.albumId.title ~ ' cover'
+                                        image_alt: entry.album.title ~ ' cover'
                                     } only %}
                                 {% else %}
                                     <div class="diary-entry-cover diary-entry-cover-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}
                                 <div class="diary-entry-details">
-                                    <h3>{{ entry.albumId.title }}</h3>
-                                    <p>{{ entry.albumId.artist.name }} · {{ entry.albumId.genre.name }}</p>
+                                    <h3>{{ entry.album.title }}</h3>
+                                    <p>{{ entry.album.artist.name }} · {{ entry.album.genre.name }}</p>
                                     <div class="diary-entry-rating" aria-label="{{ entry.rating }} out of 5 stars">
                                         {% for star in 1..5 %}<span class="{{ star <= entry.rating ? 'is-filled' : '' }}">★</span>{% endfor %}
                                         {% if entry.isFavorite %}<span class="favorite-badge">Favorite</span>{% endif %}
@@ -120,7 +120,7 @@
                                         <p class="diary-entry-comment">{{ entry.comment }}</p>
                                     {% endif %}
                                 </div>
-                                <a class="diary-edit-link" href="{{ path('app_diary_edit', {id: entry.id}) }}" aria-label="Edit {{ entry.albumId.title }}" title="Edit">
+                                <a class="diary-edit-link" href="{{ path('app_diary_edit', {id: entry.id}) }}" aria-label="Edit {{ entry.album.title }}" title="Edit">
                                     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                                         <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Zm11.5-13 1.5-1.5 2 2L17.5 9l-2-2Z"></path>
                                     </svg>

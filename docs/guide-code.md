@@ -53,7 +53,7 @@ Route `/`. Les visiteurs non connectés voient `home/landing.html.twig` et quelq
 Expose trois routes autour du catalogue :
 
 - `search()` (`GET /catalog`) lit le texte, le genre et l'année, garde les valeurs utilisables et demande les albums au `AlbumRepository`. La page contient également la liste des genres.
-- `detail()` (`GET /catalog/album/{id}`) charge un album ou renvoie une 404, puis affiche ses pistes triées par numéro.
+- `detail()` (`GET /catalog/album/{id}`) charge un album actif ou renvoie une 404, puis affiche ses pistes triées par numéro.
 - `autocomplete()` (`GET /api/catalog/autocomplete`) renvoie du JSON pour les albums et/ou artistes. La recherche ne part qu'à partir de deux caractères et le paramètre `type` est limité à `all`, `album` ou `artist`.
 Les réponses HTML vont dans `templates/catalog/`; les routes `/api/...` renvoient des données et ne rendent pas de page Twig.
 
@@ -93,7 +93,7 @@ Déclare le tableau de bord `/admin`, ses compteurs (utilisateurs, albums, artis
 
 ### [AlbumCrudController.php](../src/Controller/Admin/AlbumCrudController.php)
 
-Décrit les champs d'un album : titre, artiste, genre, label, pochette, date de sortie et date de création. Les champs artiste et genre ont une recherche autocomplétée. La date de création est définie lors de la création et masquée dans le formulaire.
+Décrit les champs d'un album : titre, artiste, genre, label, pochette, date de sortie et dates de création/archivage. Les champs artiste et genre ont une recherche autocomplétée. La suppression depuis l'administration archive l'album ; vider « Archivé le » le restaure.
 
 ### [ArtistCrudController.php](../src/Controller/Admin/ArtistCrudController.php)
 
@@ -105,7 +105,7 @@ CRUD simple pour le nom d'un genre.
 
 ### [ReviewCrudController.php](../src/Controller/Admin/ReviewCrudController.php)
 
-Permet aux administrateurs de modifier une écoute. La création manuelle d'un avis est désactivée ; les associations utilisateur et album sont désactivées en édition. Les dates de suivi sont affichées mais masquées dans le formulaire. `updateEntity()` actualise `updated_at` avant de confier la sauvegarde à EasyAdmin.
+Permet aux administrateurs de modifier une écoute. La création manuelle d'un avis est désactivée ; les associations utilisateur et album sont désactivées en édition. Les dates de suivi sont affichées mais masquées dans le formulaire. `updateEntity()` actualise `updatedAt` avant de confier la sauvegarde à EasyAdmin.
 
 ### [UserCrudController.php](../src/Controller/Admin/UserCrudController.php)
 
@@ -129,7 +129,7 @@ Genre musical : nom et collection d'albums associés. `__toString()` permet de l
 
 ### [Album.php](../src/Entity/Album.php)
 
-Album du catalogue : titre, date de sortie éventuellement inconnue, pochette, label, artiste, genre et date d'ajout. Il possède des collections de pistes et d'écoutes. `getTotalDuration()` additionne les durées des pistes chargées.
+Album du catalogue : titre, date de sortie éventuellement inconnue, pochette, label, artiste, genre et dates d'ajout/archivage. L'archivage conserve les écoutes associées tout en retirant l'album du catalogue public. Il possède des collections de pistes et d'écoutes. `getTotalDuration()` additionne les durées des pistes chargées.
 
 ### [Track.php](../src/Entity/Track.php)
 
@@ -137,7 +137,7 @@ Piste d'un album avec titre, numéro, durée en secondes et indicateur explicite
 
 ### [Review.php](../src/Entity/Review.php)
 
-Représente **une écoute**, pas un avis unique par album : utilisateur, album, note, commentaire, date écoutée, favori et dates de suivi. `deleted_at` et `deleted_by` prévoient une suppression logique, sans que cela filtre automatiquement toutes les requêtes. Les propriétés `user_id` et `album_id` sont des relations vers des objets (`User` et `Album`), malgré le suffixe `Id` dans leurs noms/getters.
+Représente **une écoute**, pas un avis unique par album : utilisateur, album, note, commentaire, date écoutée, favori et dates de suivi. Les propriétés PHP sont en camelCase ; `user` et `album` désignent des relations vers `User` et `Album`, tandis que les colonnes SQL correspondantes restent `user_id` et `album_id`. Les albums archivés conservent leurs écoutes, mais sont absents du catalogue public et ne peuvent recevoir de nouvelles écoutes.
 
 ### Relations en résumé
 
@@ -203,7 +203,7 @@ Doctrine fournit déjà des opérations génériques comme `find()`, `findBy()` 
 - `findFavoriteAlbumsForUser()` renvoie un favori récent par album, en supprimant les doublons par une sous-requête `NOT EXISTS`.
 - `createUserEntriesQueryBuilder()` partage la requête de base et charge album, artiste et genre pour éviter des accès répétés à ces relations dans Twig.
 
-Les requêtes personnelles ne filtrent actuellement pas toutes `deleted_at`; cette différence est expliquée dans le rapport.
+Les requêtes personnelles ne filtrent actuellement pas toutes `deletedAt`; cette différence est expliquée dans le rapport.
 
 ### [TrackRepository.php](../src/Repository/TrackRepository.php)
 

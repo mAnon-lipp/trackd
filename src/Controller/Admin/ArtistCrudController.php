@@ -22,11 +22,11 @@ class ArtistCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name'),
-            ImageField::new('image_url')
+            ImageField::new('imageUrl')
                 ->setUploadDir('public/uploads/artists')
                 ->setBasePath('uploads/artists')
                 ->setUploadedFileNamePattern('[slug]-[uuid].[extension]'),
-            DateTimeField::new('created_at')
+            DateTimeField::new('createdAt')
                 ->hideOnForm(),
         ];
     }

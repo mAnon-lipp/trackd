@@ -19,10 +19,10 @@ class Album
     private ?string $title = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $release_date = null;
+    private ?\DateTimeImmutable $releaseDate = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $cover_url = null;
+    private ?string $coverUrl = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $label = null;
@@ -36,12 +36,15 @@ class Album
     private ?Genre $genre = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $created_at = null;
+    private ?\DateTimeImmutable $createdAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $deletedAt = null;
 
     /**
      * @var Collection<int, Review>
      */
-    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'album_id')]
+    #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'album')]
     private Collection $reviews;
 
     /**
@@ -80,24 +83,24 @@ class Album
 
     public function getReleaseDate(): ?\DateTimeImmutable
     {
-        return $this->release_date;
+        return $this->releaseDate;
     }
 
-    public function setReleaseDate(?\DateTimeImmutable $release_date): static
+    public function setReleaseDate(?\DateTimeImmutable $releaseDate): static
     {
-        $this->release_date = $release_date;
+        $this->releaseDate = $releaseDate;
 
         return $this;
     }
 
     public function getCoverUrl(): ?string
     {
-        return $this->cover_url;
+        return $this->coverUrl;
     }
 
-    public function setCoverUrl(string $cover_url): static
+    public function setCoverUrl(string $coverUrl): static
     {
-        $this->cover_url = $cover_url;
+        $this->coverUrl = $coverUrl;
 
         return $this;
     }
@@ -140,12 +143,24 @@ class Album
 
     public function getCreatedAt(): ?\DateTimeImmutable
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeImmutable $created_at): static
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
-        $this->created_at = $created_at;
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getDeletedAt(): ?\DateTimeImmutable
+    {
+        return $this->deletedAt;
+    }
+
+    public function setDeletedAt(?\DateTimeImmutable $deletedAt): static
+    {
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }
@@ -162,7 +177,7 @@ class Album
     {
         if (!$this->reviews->contains($review)) {
             $this->reviews->add($review);
-            $review->setAlbumId($this);
+            $review->setAlbum($this);
         }
 
         return $this;
@@ -172,8 +187,8 @@ class Album
     {
         if ($this->reviews->removeElement($review)) {
             // set the owning side to null (unless already changed)
-            if ($review->getAlbumId() === $this) {
-                $review->setAlbumId(null);
+            if ($review->getAlbum() === $this) {
+                $review->setAlbum(null);
             }
         }
 

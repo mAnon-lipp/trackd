@@ -36,7 +36,7 @@ final class DiaryController extends AbstractController
         }
 
         $review = (new Review())
-            ->setUserId($user)
+            ->setUser($user)
             ->setListenedAt(new \DateTimeImmutable())
             ->setComment('')
             ->setIsFavorite(false);
@@ -45,7 +45,7 @@ final class DiaryController extends AbstractController
         $albumId = $request->query->getInt('album_id');
         if ($albumId > 0) {
             $album = $albumRepository->find($albumId);
-            if (!$album instanceof Album) {
+            if (!$album instanceof Album || $album->getDeletedAt() !== null) {
                 throw $this->createNotFoundException('Album introuvable.');
             }
 
@@ -66,9 +66,11 @@ final class DiaryController extends AbstractController
                 $form->addError(new FormError($exception->getMessage()));
             }
 
-            if ($album instanceof Album) {
+            if ($album instanceof Album && $album->getDeletedAt() !== null) {
+                $form->addError(new FormError('Cet album est archivé et ne peut pas être ajouté au journal.'));
+            } elseif ($album instanceof Album) {
                 $review
-                    ->setAlbumId($album)
+                    ->setAlbum($album)
                     ->setCreatedAt(new \DateTimeImmutable());
 
                 $entityManager->persist($review);
@@ -115,7 +117,7 @@ final class DiaryController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
-        $review = $reviewRepository->findOneBy(['id' => $id, 'user_id' => $user]);
+        $review = $reviewRepository->findOneBy(['id' => $id, 'user' => $user]);
         if (!$review instanceof Review) {
             throw $this->createNotFoundException('Listening entry not found.');
         }

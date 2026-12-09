@@ -89,9 +89,9 @@
                                 <tr>
                                     <td>
                                         <a href="{{ ea_url().setController('App\\Controller\\Admin\\ReviewCrudController').setAction('detail').setEntityId(review.id) }}">
-                                            {{ review.albumId ?: '-' }}
+                                            {{ review.album ?: '-' }}
                                         </a>
-                                        <div class="muted">{{ review.userId ?: 'Utilisateur inconnu' }}</div>
+                                        <div class="muted">{{ review.user ?: 'Utilisateur inconnu' }}</div>
                                     </td>
                                     <td><strong>{{ review.rating }}/5</strong></td>
                                     <td>{{ review.createdAt ? review.createdAt|date('d/m/Y H:i') : '-' }}</td>

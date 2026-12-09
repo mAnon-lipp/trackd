@@ -35,8 +35,8 @@ class DashboardController extends AbstractDashboardController
                 'genres' => $this->genreRepository->count([]),
                 'reviews' => $this->reviewRepository->count([]),
             ],
-            'recentUsers' => $this->userRepository->findBy([], ['created_at' => 'DESC'], 8),
-            'recentReviews' => $this->reviewRepository->findBy([], ['created_at' => 'DESC'], 8),
+            'recentUsers' => $this->userRepository->findBy([], ['createdAt' => 'DESC'], 8),
+            'recentReviews' => $this->reviewRepository->findBy([], ['createdAt' => 'DESC'], 8),
         ]);
     }
 

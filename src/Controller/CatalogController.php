@@ -41,6 +41,10 @@ final class CatalogController extends AbstractController
     #[Route('/catalog/album/{id}', name: 'catalog_album_detail', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function detail(#[MapEntity(id: 'id')] Album $album): Response
     {
+        if ($album->getDeletedAt() !== null) {
+            throw $this->createNotFoundException('Album introuvable.');
+        }
+
         $tracks = $album->getTracks()->toArray();
         usort($tracks, static fn ($left, $right): int => ($left->getTrackNumber() ?? 0) <=> ($right->getTrackNumber() ?? 0));
 

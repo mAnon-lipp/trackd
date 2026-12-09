@@ -15,12 +15,12 @@ class Review
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?User $user_id = null;
+    #[ORM\JoinColumn(name: 'user_id', nullable: false)]
+    private ?User $user = null;
 
     #[ORM\ManyToOne(inversedBy: 'reviews')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Album $album_id = null;
+    #[ORM\JoinColumn(name: 'album_id', nullable: false, onDelete: 'RESTRICT')]
+    private ?Album $album = null;
 
     #[ORM\Column]
     private ?int $rating = null;
@@ -29,48 +29,48 @@ class Review
     private string $comment = '';
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $listened_at = null;
+    private ?\DateTimeImmutable $listenedAt = null;
 
     #[ORM\Column]
-    private ?bool $is_favorite = null;
+    private ?bool $isFavorite = null;
 
     #[ORM\Column]
-    private ?\DateTimeImmutable $created_at = null;
-
-    #[ORM\Column (nullable: true)]
-    private ?\DateTimeImmutable $updated_at = null;
+    private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(nullable: true)]
-    private ?\DateTimeImmutable $deleted_at = null;
+    private ?\DateTimeImmutable $updatedAt = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $deletedAt = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $deleted_by = null;
+    private ?string $deletedBy = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getUserId(): ?User
+    public function getUser(): ?User
     {
-        return $this->user_id;
+        return $this->user;
     }
 
-    public function setUserId(?User $user_id): static
+    public function setUser(?User $user): static
     {
-        $this->user_id = $user_id;
+        $this->user = $user;
 
         return $this;
     }
 
-    public function getAlbumId(): ?Album
+    public function getAlbum(): ?Album
     {
-        return $this->album_id;
+        return $this->album;
     }
 
-    public function setAlbumId(?Album $album_id): static
+    public function setAlbum(?Album $album): static
     {
-        $this->album_id = $album_id;
+        $this->album = $album;
 
         return $this;
     }
@@ -101,72 +101,72 @@ class Review
 
     public function getListenedAt(): ?\DateTimeImmutable
     {
-        return $this->listened_at;
+        return $this->listenedAt;
     }
 
-    public function setListenedAt(\DateTimeImmutable $listened_at): static
+    public function setListenedAt(\DateTimeImmutable $listenedAt): static
     {
-        $this->listened_at = $listened_at;
+        $this->listenedAt = $listenedAt;
 
         return $this;
     }
 
     public function isFavorite(): ?bool
     {
-        return $this->is_favorite;
+        return $this->isFavorite;
     }
 
-    public function setIsFavorite(bool $is_favorite): static
+    public function setIsFavorite(bool $isFavorite): static
     {
-        $this->is_favorite = $is_favorite;
+        $this->isFavorite = $isFavorite;
 
         return $this;
     }
 
     public function getCreatedAt(): ?\DateTimeImmutable
     {
-        return $this->created_at;
+        return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeImmutable $created_at): static
+    public function setCreatedAt(\DateTimeImmutable $createdAt): static
     {
-        $this->created_at = $created_at;
+        $this->createdAt = $createdAt;
 
         return $this;
     }
 
     public function getUpdatedAt(): ?\DateTimeImmutable
     {
-        return $this->updated_at;
+        return $this->updatedAt;
     }
 
-    public function setUpdatedAt(\DateTimeImmutable $updated_at): static
+    public function setUpdatedAt(\DateTimeImmutable $updatedAt): static
     {
-        $this->updated_at = $updated_at;
+        $this->updatedAt = $updatedAt;
 
         return $this;
     }
 
     public function getDeletedAt(): ?\DateTimeImmutable
     {
-        return $this->deleted_at;
+        return $this->deletedAt;
     }
 
-    public function setDeletedAt(?\DateTimeImmutable $deleted_at): static
+    public function setDeletedAt(?\DateTimeImmutable $deletedAt): static
     {
-        $this->deleted_at = $deleted_at;
+        $this->deletedAt = $deletedAt;
 
         return $this;
     }
 
     public function getDeletedBy(): ?string
     {
-        return $this->deleted_by;
+        return $this->deletedBy;
     }
 
-    public function setDeletedBy(?string $deleted_by): static
+    public function setDeletedBy(?string $deletedBy): static
     {
-        $this->deleted_by = $deleted_by;
+        $this->deletedBy = $deletedBy;
 
         return $this;
     }
