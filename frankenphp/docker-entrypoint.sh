@@ -2,6 +2,11 @@
 set -e
 
 if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
+	if [ "${APP_ENV:-dev}" = 'prod' ] && [ "${APP_SECRET:-}" = 'dev-only-change-me' ]; then
+		echo 'A production APP_SECRET must be set in .env.local or the environment.' >&2
+		exit 1
+	fi
+
 	###> dunglas/symfony-docker ###
 	# Install the project the first time PHP is started
 	# This block will remove itself after the installation
@@ -36,7 +41,7 @@ if [ "$1" = 'frankenphp' ] || [ "$1" = 'php' ] || [ "$1" = 'bin/console' ]; then
 	# Or about an error in project initialization
 	php bin/console -V
 
-	if grep -q ^DATABASE_URL= .env; then
+	if [ -n "${DATABASE_URL:-}" ]; then
 		echo 'Waiting for database to be ready...'
 		ATTEMPTS_LEFT_TO_REACH_DATABASE=60
 		until [ $ATTEMPTS_LEFT_TO_REACH_DATABASE -eq 0 ] || DATABASE_ERROR=$(php bin/console dbal:run-sql -q "SELECT 1" 2>&1); do

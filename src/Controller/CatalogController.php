@@ -2,11 +2,13 @@
 
 namespace App\Controller;
 
+use App\Entity\Album;
 use App\Repository\AlbumRepository;
 use App\Repository\ArtistRepository;
 use App\Repository\GenreRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use App\Service\MusicCatalogService;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -39,13 +41,8 @@ final class CatalogController extends AbstractController
     }
 
     #[Route('/catalog/album/{id}', name: 'catalog_album_detail', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function detail(int $id, AlbumRepository $albumRepository): Response
+    public function detail(#[MapEntity(id: 'id')] Album $album): Response
     {
-        $album = $albumRepository->find($id);
-        if ($album === null) {
-            throw $this->createNotFoundException('Album introuvable.');
-        }
-
         $tracks = $album->getTracks()->toArray();
         usort($tracks, static fn ($left, $right): int => ($left->getTrackNumber() ?? 0) <=> ($right->getTrackNumber() ?? 0));
 

@@ -4,13 +4,15 @@ Application web Symfony pour explorer un catalogue d'albums, noter ses écoutes 
 
 ## Démarrer en local
 
-Prérequis : Docker Desktop avec Docker Compose v2.
+Prérequis : Docker Desktop avec Docker Compose v2.24 ou plus récent.
 
 ```powershell
 docker compose up --build --wait
 ```
 
-Le fichier `compose.override.yaml` est chargé automatiquement en développement. Ouvre ensuite [https://localhost](https://localhost) et accepte le certificat TLS local de Caddy. phpMyAdmin est disponible sur [http://localhost:8080](http://localhost:8080).
+Le fichier `.env` versionné fournit des valeurs de développement non secrètes et `compose.override.yaml` est chargé automatiquement. Les valeurs propres à ta machine peuvent être définies dans `.env.local`, chargé en priorité par Compose et Symfony; ce fichier reste ignoré par Git. Ouvre ensuite [https://localhost](https://localhost) et accepte le certificat TLS local de Caddy. phpMyAdmin est disponible sur [http://localhost:8080](http://localhost:8080).
+
+Un clone propre démarre avec les valeurs de développement de `.env`. Pour personnaliser ta machine, ajoute tes remplacements dans `.env.local`, qui n'est pas suivi par Git. Ces valeurs ne doivent pas être utilisées en production.
 
 Pour remplir le catalogue avec des données de départ, lance le seed depuis un autre terminal après le démarrage :
 
@@ -66,7 +68,7 @@ docker compose exec php php bin/console doctrine:migrations:status
 docker compose exec php php bin/console app:seed-musicbrainz --limit=5
 ```
 
-La commande d'import contacte MusicBrainz ; ses requêtes sont volontairement espacées. Le conteneur PHP applique également les migrations au démarrage lorsqu'il détecte une base accessible.
+La commande d'import contacte MusicBrainz ; ses requêtes sont volontairement espacées. Au démarrage, l'entrypoint attend la base indiquée par `DATABASE_URL`, puis applique les migrations si cette variable est définie. En production, configure un vrai `APP_SECRET` dans le `.env.local` du déploiement ; l'entrypoint refuse le secret de développement par défaut.
 
 ## Analyse statique avec PHPStan
 
