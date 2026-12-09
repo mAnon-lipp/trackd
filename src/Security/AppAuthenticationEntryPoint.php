@@ -17,15 +17,6 @@ final class AppAuthenticationEntryPoint implements AuthenticationEntryPointInter
 
     public function start(Request $request, ?AuthenticationException $authException = null): Response
     {
-        $loginRoute = $this->isAdminRequest($request) ? 'admin_login' : 'app_login';
-
-        return new RedirectResponse($this->urlGenerator->generate($loginRoute));
-    }
-
-    private function isAdminRequest(Request $request): bool
-    {
-        $path = $request->getPathInfo();
-
-        return $path === '/admin' || str_starts_with($path, '/admin/');
+        return new RedirectResponse($this->urlGenerator->generate('app_login'));
     }
 }

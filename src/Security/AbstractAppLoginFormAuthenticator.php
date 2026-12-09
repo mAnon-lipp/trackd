@@ -42,12 +42,12 @@ abstract class AbstractAppLoginFormAuthenticator extends AbstractLoginFormAuthen
     final public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
     {
         if ($targetPath = $this->getTargetPath($request->getSession(), $firewallName)) {
-            if ($this->shouldRedirectToTargetPath($targetPath)) {
+            if ($this->shouldRedirectToTargetPath($targetPath, $token)) {
                 return new RedirectResponse($targetPath);
             }
         }
 
-        return new RedirectResponse($this->urlGenerator->generate($this->getSuccessRoute()));
+        return new RedirectResponse($this->urlGenerator->generate($this->getSuccessRoute($token)));
     }
 
     final protected function getLoginUrl(Request $request): string
@@ -62,7 +62,7 @@ abstract class AbstractAppLoginFormAuthenticator extends AbstractLoginFormAuthen
 
     abstract protected function getLoginRoute(): string;
 
-    abstract protected function getSuccessRoute(): string;
+    abstract protected function getSuccessRoute(TokenInterface $token): string;
 
-    abstract protected function shouldRedirectToTargetPath(string $targetPath): bool;
+    abstract protected function shouldRedirectToTargetPath(string $targetPath, TokenInterface $token): bool;
 }

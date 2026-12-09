@@ -75,10 +75,6 @@ Route `/register`. Construit `RegistrationFormType`, attend un formulaire soumis
 
 Affiche la page `/login`, en transmettant au template l'erreur de connexion précédente et le dernier identifiant saisi. La méthode `logout()` ne réalise pas elle-même la déconnexion : le firewall Symfony intercepte cette route.
 
-### [SecurityAdminController.php](../src/Controller/SecurityAdminController.php)
-
-Affiche `/admin/login`. Elle transmet au template EasyAdmin les noms des champs, le jeton CSRF, la route de soumission et la destination souhaitée après connexion. L'accès à la zone `/admin` reste contrôlé par les règles de sécurité, pas seulement par cette page.
-
 ### [UserController.php](../src/Controller/UserController.php)
 
 Route `/profile`, réservée aux utilisateurs connectés. Elle lie `UserProfileFormType` à l'utilisateur courant. Si un nouvel avatar valide a été envoyé, elle crée un nom de fichier aléatoire, déplace l'image dans `public/uploads/avatars` et enregistre son nom dans le profil. Ensuite, elle demande au repository les favoris distincts et les écoutes récentes pour alimenter la page du profil.
@@ -217,19 +213,15 @@ Repository des comptes et implémentation de `PasswordUpgraderInterface`. Symfon
 
 ### [AbstractAppLoginFormAuthenticator.php](../src/Security/AbstractAppLoginFormAuthenticator.php)
 
-Classe de base commune aux deux connexions. Elle lit e-mail et mot de passe de la requête, mémorise le dernier e-mail, construit le `Passport` et ses éléments de sécurité (vérification du mot de passe, jeton CSRF, remember-me). Après connexion, elle décide si une destination mémorisée est permise ou s'il faut rediriger vers la route de succès de l'application. Elle laisse aux classes enfants les noms de routes et leur politique de destination.
+Classe de base du formulaire de connexion. Elle lit e-mail et mot de passe de la requête, mémorise le dernier e-mail, construit le `Passport` et ses éléments de sécurité (vérification du mot de passe, jeton CSRF, remember-me). Après connexion, elle décide si une destination mémorisée est permise ou s'il faut rediriger vers la route de succès.
 
 ### [AppAuthentificationAuthenticator.php](../src/Security/AppAuthentificationAuthenticator.php)
 
-Authentificateur du formulaire standard. Il écoute la route `app_login`, revient normalement à `app_home` et refuse de rediriger vers une destination de l'espace `/admin`.
-
-### [AppAdminAuthenticator.php](../src/Security/AppAdminAuthenticator.php)
-
-Authentificateur du formulaire admin. Il écoute `admin_login`, revient normalement au tableau `admin` et ne suit que les destinations internes à `/admin`.
+Authentificateur unique, utilisé par le formulaire `app_login`. Après connexion, il redirige les administrateurs vers `admin` et les autres utilisateurs vers `app_home`. Une destination `/admin` mémorisée n'est suivie que par un utilisateur ayant `ROLE_ADMIN`.
 
 ### [AppAuthenticationEntryPoint.php](../src/Security/AppAuthenticationEntryPoint.php)
 
-Choisit où envoyer un visiteur anonyme qui demande une page protégée : `/admin/login` pour l'espace admin, `/login` pour les autres pages.
+Redirige tout visiteur anonyme qui demande une page protégée vers l'unique formulaire `/login`.
 
 Ces classes réalisent l'authentification ; les autorisations sont distinctes et configurées dans `config/packages/security.yaml` (règles `ROLE_ADMIN` pour `/admin`, `ROLE_USER` pour `/diary` et les routes explicitement protégées).
 
