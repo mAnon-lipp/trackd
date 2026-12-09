@@ -65,17 +65,6 @@ services:
       # - ./docker/db/data:/var/lib/mysql:rw
 ###< doctrine/doctrine-bundle ###
 
-  phpmyadmin:
-    image: phpmyadmin:latest
-    restart: always
-    environment:
-      PMA_HOST: database
-      PMA_PORT: 3306
-    depends_on:
-      - database
-    ports:
-      - "${PHPMYADMIN_PORT:-8080}:80"
-
 volumes:
   caddy_data:
   caddy_config:

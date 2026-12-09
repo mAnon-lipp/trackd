@@ -16,9 +16,9 @@ Le fichier `.env` est suivi par Git et contient des paramètres de connexion. To
 
 `compose.yaml` contient également des valeurs de repli de développement pour les clés Mercure. En production, fournir des clés longues et aléatoires. Le `Caddyfile` autorise les abonnés anonymes et active l'API d'abonnements : si Mercure n'est pas utilisé, supprimer cette configuration ; s'il l'est, vérifier explicitement les droits de publication et d'abonnement.
 
-### 2. phpMyAdmin est dans la configuration Compose de base
+### 2. phpMyAdmin est réservé au développement (corrigé)
 
-Le service `phpmyadmin` est déclaré dans `compose.yaml` et publie le port 8080. Il est donc inclus si ce fichier sert de base au déploiement de production. Le déplacer dans la configuration de développement (`compose.override.yaml`) ou derrière un profil Compose, et ne jamais exposer cet outil publiquement sans protection.
+Le service `phpmyadmin` est maintenant déclaré uniquement dans `compose.override.yaml`, chargé automatiquement en développement. Il n'est donc pas inclus dans le Compose de production.
 
 ### 3. Versions insuffisamment bornées
 
@@ -81,7 +81,7 @@ Le `Caddyfile` active Mercure et Vulcain et Compose transporte des variables Mer
 ## Ordre conseillé
 
 1. Renouveler toute valeur sensible déjà versionnée et contrôler les variables réellement utilisées en production.
-2. Retirer phpMyAdmin du Compose de production et décider si Mercure/Vulcain sont nécessaires.
+2. Décider si Mercure/Vulcain sont nécessaires.
 3. Borner la dépendance EasyAdmin et remplacer les images flottantes.
 4. Ajouter des tests fonctionnels pour création/édition/pagination du journal et les deux parcours de connexion.
 5. Décider et tester la règle de visibilité des entrées supprimées, y compris les favoris dédupliqués.

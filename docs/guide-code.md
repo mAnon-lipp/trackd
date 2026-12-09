@@ -50,13 +50,11 @@ Route `/`. Les visiteurs non connectés voient `home/landing.html.twig` et quelq
 
 ### [CatalogController.php](../src/Controller/CatalogController.php)
 
-Expose quatre routes autour du catalogue :
+Expose trois routes autour du catalogue :
 
 - `search()` (`GET /catalog`) lit le texte, le genre et l'année, garde les valeurs utilisables et demande les albums au `AlbumRepository`. La page contient également la liste des genres.
 - `detail()` (`GET /catalog/album/{id}`) charge un album ou renvoie une 404, puis affiche ses pistes triées par numéro.
 - `autocomplete()` (`GET /api/catalog/autocomplete`) renvoie du JSON pour les albums et/ou artistes. La recherche ne part qu'à partir de deux caractères et le paramètre `type` est limité à `all`, `album` ou `artist`.
-- `resolveAlbum()` (`POST /api/catalog/resolve-album`) exige `ROLE_USER`, lit le JSON `{artist, album}`, demande au service de catalogue de trouver ou créer l'album, puis renvoie ses principales informations en JSON.
-
 Les réponses HTML vont dans `templates/catalog/`; les routes `/api/...` renvoient des données et ne rendent pas de page Twig.
 
 ### [DiaryController.php](../src/Controller/DiaryController.php)
