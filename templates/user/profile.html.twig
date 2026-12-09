@@ -6,26 +6,7 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd diary'} only %}
-
-            {% include 'components/search_form.html.twig' %}
-
-            <nav class="public-nav" aria-label="Public navigation">
-                <a href={{ path('catalog_search') }}>Explore</a>
-                {% if app.user %}
-                    <a href="{{ path('app_diary') }}">Diary</a>
-                {% endif %}
-            </nav>
-
-            <div class="account-actions">
-                {% include 'components/account_link.html.twig' with {account_user: profile_user} only %}
-                <a class="sign-in" href="{{ logout_path() }}">Log out</a>
-            </div>
-        </header>
-
+{% block content %}
         <main class="profile-content">
             {% include 'components/success_messages.html.twig' %}
 
@@ -133,5 +114,4 @@
                 {% endif %}
             </section>
         </main>
-    </div>
 {% endblock %}

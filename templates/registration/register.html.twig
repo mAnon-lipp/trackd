@@ -6,12 +6,9 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page registration-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
-        </header>
+{% block page_class %} registration-page{% endblock %}
 
+{% block content %}
         <main class="registration-main">
             <section class="registration-card" aria-labelledby="registration-title">
                 <p class="eyebrow">JOIN TRACKD</p>
@@ -37,5 +34,4 @@
                 {{ form_end(registrationForm) }}
             </section>
         </main>
-    </div>
 {% endblock %}

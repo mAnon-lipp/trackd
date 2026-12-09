@@ -6,29 +6,7 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
-            {% include 'components/search_form.html.twig' with {
-                search_placeholder: 'Rechercher un album ou un artiste…',
-                search_aria_label: 'Rechercher un album ou un artiste'
-            } %}
-            <nav class="public-nav diary-nav" aria-label="Account navigation">
-                <a href="{{ path('app_diary') }}">Diary</a>
-                <a class="active" href="{{ path('catalog_search') }}">Explorer</a>
-            </nav>
-            <div class="account-actions">
-                {% if app.user %}
-                    {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
-                    <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
-                {% else %}
-                    <a class="sign-in" href="{{ path('app_login') }}">Se connecter</a>
-                    <a class="sign-up" href="{{ path('app_register') }}">S’inscrire</a>
-                {% endif %}
-            </div>
-        </header>
-
+{% block content %}
         <main class="album-detail">
             <a class="album-back-link" href="{{ path('catalog_search') }}">← Retour au catalogue</a>
             <section class="album-detail-header">
@@ -69,5 +47,4 @@
                 {% endif %}
             </section>
         </main>
-    </div>
 {% endblock %}

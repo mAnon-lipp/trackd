@@ -1,0 +1,29 @@
+<header class="site-header">
+    {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
+
+    {% set current_route = app.request.attributes.get('_route') %}
+    {% if current_route not in ['app_login', 'app_register'] %}
+        {% include 'components/search_form.html.twig' with {
+            search_query: app.request.query.get('q', ''),
+            search_placeholder: 'Rechercher un album ou un artiste…',
+            search_aria_label: 'Rechercher un album ou un artiste'
+        } only %}
+
+        <nav class="public-nav diary-nav" aria-label="Navigation principale">
+            <a class="{{ current_route starts with 'catalog_' ? 'active' : '' }}" href="{{ path('catalog_search') }}">Explorer</a>
+            {% if app.user %}
+                <a class="{{ current_route starts with 'app_diary' ? 'active' : '' }}" href="{{ path('app_diary') }}">Diary</a>
+            {% endif %}
+        </nav>
+
+        <div class="account-actions">
+            {% if app.user %}
+                {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
+                <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
+            {% else %}
+                <a class="sign-in" href="{{ path('app_login') }}">Se connecter</a>
+                <a class="sign-up" href="{{ path('app_register') }}">S’inscrire</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</header>

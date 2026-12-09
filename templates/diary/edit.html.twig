@@ -6,22 +6,9 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page diary-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd diary'} only %}
+{% block page_class %} diary-page{% endblock %}
 
-            <nav class="public-nav diary-nav" aria-label="Account navigation">
-                <a class="active" href="{{ path('app_diary') }}">Diary</a>
-                <a href="{{ path('catalog_search') }}">Explorer</a>
-            </nav>
-
-            <div class="account-actions">
-                {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
-                <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
-            </div>
-        </header>
-
+{% block content %}
         <main class="diary-content">
             <section class="diary-add-card diary-edit-card" aria-labelledby="edit-entry-title">
                 <div class="section-heading">
@@ -80,5 +67,4 @@
                 </div>
             </section>
         </main>
-    </div>
 {% endblock %}

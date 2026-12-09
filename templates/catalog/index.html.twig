@@ -6,32 +6,7 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
-            {% include 'components/search_form.html.twig' with {
-                search_query: query,
-                search_placeholder: 'Rechercher un album ou un artiste…',
-                search_aria_label: 'Rechercher un album ou un artiste'
-            } %}
-            <nav class="public-nav" aria-label="Public navigation">
-                <a href={{ path('catalog_search') }}>Explorer</a>
-                {% if app.user %}
-                    <a href="{{ path('app_diary') }}">Diary</a>
-                {% endif %}
-            </nav>
-            <div class="account-actions">
-                {% if app.user %}
-                    {% include 'components/account_link.html.twig' with {account_user: app.user} only %}
-                    <a class="sign-in" href="{{ logout_path() }}">Se déconnecter</a>
-                {% else %}
-                    <a class="sign-in" href="{{ path('app_login') }}">Se connecter</a>
-                    <a class="sign-up" href="{{ path('app_register') }}">S’inscrire</a>
-                {% endif %}
-            </div>
-        </header>
-
+{% block content %}
         <main class="catalog-content">
             <div class="section-heading">
                 <div><p class="eyebrow">CATALOGUE</p><h1>Rechercher de la musique</h1></div>
@@ -59,35 +34,4 @@
                 </div>
             {% endif %}
         </main>
-    </div>
-    <script>
-        (() => {
-            const form = document.querySelector('.search-form');
-            const input = form?.querySelector('input');
-            const results = form?.querySelector('.autocomplete-results');
-            if (!form || !input || !results) return;
-            let timer;
-            input.addEventListener('input', () => {
-                clearTimeout(timer);
-                const query = input.value.trim();
-                if (query.length < 2) { results.replaceChildren(); return; }
-                timer = setTimeout(async () => {
-                    const response = await fetch(`${form.dataset.autocompleteUrl}?q=${encodeURIComponent(query)}`);
-                    if (!response.ok) return;
-                    results.replaceChildren(...(await response.json()).map(item => {
-                        const link = document.createElement('a');
-                        link.href = item.url;
-                        link.setAttribute('role', 'option');
-                        const label = document.createElement('strong');
-                        const meta = document.createElement('small');
-                        label.textContent = item.label;
-                        meta.textContent = item.type + (item.artist ? ` · ${item.artist}` : '');
-                        link.append(label, meta);
-                        return link;
-                    }));
-                }, 180);
-            });
-            document.addEventListener('click', event => { if (!form.contains(event.target)) results.replaceChildren(); });
-        })();
-    </script>
 {% endblock %}

@@ -6,12 +6,9 @@
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
 {% endblock %}
 
-{% block body %}
-    <div class="trackd-page login-page">
-        <header class="site-header">
-            {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
-        </header>
+{% block page_class %} login-page{% endblock %}
 
+{% block content %}
         <main class="login-main">
             <section class="login-card" aria-labelledby="login-title">
                 <p class="eyebrow">WELCOME BACK</p>
@@ -45,5 +42,4 @@
                 </form>
             </section>
         </main>
-    </div>
 {% endblock %}
