@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Sign up{% endblock %}
+{% block title %}Inscription{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
@@ -11,26 +11,26 @@
 {% block content %}
         <main class="registration-main">
             <section class="registration-card" aria-labelledby="registration-title">
-                <p class="eyebrow">JOIN TRACKD</p>
+                <p class="eyebrow">REJOINDRE TRACKD</p>
                 {{ form_start(registrationForm, { attr: { class: 'registration-form' } }) }}
-                    <h1 id="registration-title">Create your account</h1>
+                    <h1 id="registration-title">Créez votre compte</h1>
                     {{ form_errors(registrationForm) }}
                     {{ form_row(registrationForm.username, {
-                        label: 'Username',
+                        label: 'Nom d’utilisateur',
                         attr: { autocomplete: 'username' }
                     }) }}
                     {{ form_row(registrationForm.email, {
-                        label: 'Email',
+                        label: 'Adresse e-mail',
                         attr: { autocomplete: 'email' }
                     }) }}
                     {{ form_row(registrationForm.plainPassword, {
-                        label: 'Password'
+                        label: 'Mot de passe'
                     }) }}
                     {{ form_row(registrationForm.agreeTerms, {
-                        label: 'I agree to the terms and conditions'
+                        label: 'J’accepte les conditions d’utilisation'
                     }) }}
 
-                    <button type="submit" class="primary-button registration-submit">Sign up</button>
+                    <button type="submit" class="primary-button registration-submit">S’inscrire</button>
                 {{ form_end(registrationForm) }}
             </section>
         </main>

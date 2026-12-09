@@ -27,13 +27,13 @@ class DiaryEntryType extends AbstractType
                 ->add('artist', TextType::class, [
                     'mapped' => false,
                     'constraints' => [
-                        new NotBlank(message: 'Enter an artist.'),
+                        new NotBlank(message: 'Saisissez un artiste.'),
                     ],
                 ])
                 ->add('album', TextType::class, [
                     'mapped' => false,
                     'constraints' => [
-                        new NotBlank(message: 'Enter an album.'),
+                        new NotBlank(message: 'Saisissez un album.'),
                     ],
                 ])
                 ->add('listenedAt', DateType::class, [
@@ -43,10 +43,10 @@ class DiaryEntryType extends AbstractType
                         'max' => (new \DateTimeImmutable())->format('Y-m-d'),
                     ],
                     'constraints' => [
-                        new NotBlank(message: 'Choose a valid listening date.'),
+                        new NotBlank(message: 'Choisissez une date d’écoute valide.'),
                         new LessThanOrEqual(
                             value: 'today',
-                            message: 'Listening date cannot be in the future.',
+                            message: 'La date d’écoute ne peut pas être dans le futur.',
                         ),
                     ],
                 ]);
@@ -55,19 +55,19 @@ class DiaryEntryType extends AbstractType
         $builder
             ->add('rating', ChoiceType::class, [
                 'choices' => [
-                    '1 star' => 1,
-                    '2 stars' => 2,
-                    '3 stars' => 3,
-                    '4 stars' => 4,
-                    '5 stars' => 5,
+                    '1 étoile' => 1,
+                    '2 étoiles' => 2,
+                    '3 étoiles' => 3,
+                    '4 étoiles' => 4,
+                    '5 étoiles' => 5,
                 ],
                 'expanded' => true,
                 'constraints' => [
-                    new NotBlank(message: 'Choose a rating from 1 to 5 stars.'),
+                    new NotBlank(message: 'Choisissez une note de 1 à 5 étoiles.'),
                     new Range(
                         min: 1,
                         max: 5,
-                        notInRangeMessage: 'Choose a rating from 1 to 5 stars.',
+                        notInRangeMessage: 'Choisissez une note de 1 à 5 étoiles.',
                     ),
                 ],
             ])

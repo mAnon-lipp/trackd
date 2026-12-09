@@ -1,5 +1,5 @@
 <header class="site-header">
-    {% include 'components/brand.html.twig' with {aria_label: 'trackd home'} only %}
+    {% include 'components/brand.html.twig' with {aria_label: 'trackd, accueil'} only %}
 
     {% set current_route = app.request.attributes.get('_route') %}
     {% if current_route not in ['app_login', 'app_register'] %}
@@ -12,7 +12,7 @@
         <nav class="public-nav diary-nav" aria-label="Navigation principale">
             <a class="{{ current_route starts with 'catalog_' ? 'active' : '' }}" href="{{ path('catalog_search') }}">Explorer</a>
             {% if app.user %}
-                <a class="{{ current_route starts with 'app_diary' ? 'active' : '' }}" href="{{ path('app_diary') }}">Diary</a>
+                <a class="{{ current_route starts with 'app_diary' ? 'active' : '' }}" href="{{ path('app_diary') }}">Journal</a>
             {% endif %}
         </nav>
 

@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit diary entry — trackd{% endblock %}
+{% block title %}Modifier une écoute — trackd{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
@@ -13,9 +13,9 @@
             <section class="diary-add-card diary-edit-card" aria-labelledby="edit-entry-title">
                 <div class="section-heading">
                     <div>
-                        <p class="eyebrow">YOUR MUSIC JOURNAL</p>
-                        <h1 id="edit-entry-title">Edit listen</h1>
-                        <p>Update your rating, comment or favorite status.</p>
+                        <p class="eyebrow">VOTRE JOURNAL MUSICAL</p>
+                        <h1 id="edit-entry-title">Modifier une écoute</h1>
+                        <p>Modifiez votre note, votre commentaire ou votre favori.</p>
                     </div>
                 </div>
 
@@ -29,33 +29,33 @@
                     <div class="diary-edit-main">
                         <div class="diary-entry-details">
                             <h2>{{ entry.album.title }}</h2>
-                            <p class="diary-readonly">{{ entry.album.artist.name }} · Listened on {{ entry.listenedAt|date('d/m/Y') }}</p>
+                            <p class="diary-readonly">{{ entry.album.artist.name }} · Écouté le {{ entry.listenedAt|date('d/m/Y') }}</p>
                         </div>
 
                         {{ form_start(diary_form, {attr: {class: 'diary-form diary-edit-form'}}) }}
                             <fieldset class="rating-field">
-                                <legend>Rating</legend>
+                                <legend>Note</legend>
                                 <div class="star-rating">
                                     {% for choice in diary_form.rating %}
                                         <label class="star-option">
                                             {{ form_widget(choice) }}
                                             <span aria-hidden="true">★</span>
-                                            <span class="visually-hidden">{{ loop.index }} star{{ loop.index == 1 ? '' : 's' }}</span>
+                                            <span class="visually-hidden">{{ loop.index }} étoile{{ loop.index == 1 ? '' : 's' }}</span>
                                         </label>
                                     {% endfor %}
                                 </div>
                                 {{ form_errors(diary_form.rating) }}
                             </fieldset>
                             <label class="comment-field">
-                                Comment
-                                {{ form_widget(diary_form.comment, {attr: {rows: 4, placeholder: 'What did you think?'}}) }}
+                                Commentaire
+                                {{ form_widget(diary_form.comment, {attr: {rows: 4, placeholder: 'Qu’en avez-vous pensé ?'}}) }}
                                 {{ form_errors(diary_form.comment) }}
                             </label>
                             <label class="favorite-field">
                                 {{ form_widget(diary_form.isFavorite) }}
-                                Add to favorite albums
+                                Ajouter aux albums favoris
                             </label>
-                            <button class="primary-button" type="submit">Save changes</button>
+                            <button class="primary-button" type="submit">Enregistrer les modifications</button>
                         {{ form_end(diary_form) }}
                     </div>
 
@@ -65,7 +65,7 @@
                                 image_url: entry.album.coverUrl,
                                 upload_directory: 'uploads/covers',
                                 image_class: '',
-                                image_alt: entry.album.title ~ ' cover'
+                                image_alt: 'Pochette de ' ~ entry.album.title
                             } only %}
                         </aside>
                     {% endif %}

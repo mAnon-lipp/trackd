@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
@@ -11,7 +11,7 @@
 {% block content %}
         <main class="login-main">
             <section class="login-card" aria-labelledby="login-title">
-                <p class="eyebrow">WELCOME BACK</p>
+                <p class="eyebrow">RAVI DE VOUS REVOIR</p>
                 <form method="post" class="login-form">
                     {% if error %}
                         <div class="login-alert" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
@@ -19,25 +19,25 @@
 
                     {% if app.user %}
                         <div class="login-status">
-                            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+                            Vous êtes connecté en tant que {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Se déconnecter</a>
                         </div>
                     {% endif %}
 
-                    <h1 id="login-title">Please sign in</h1>
-                    <label for="inputEmail">Email</label>
+                    <h1 id="login-title">Connectez-vous</h1>
+                    <label for="inputEmail">Adresse e-mail</label>
                     <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
-                    <label for="inputPassword">Password</label>
+                    <label for="inputPassword">Mot de passe</label>
                     <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
                     <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
 
                     <div class="checkbox">
                         <label>
-                            <input type="checkbox" name="_remember_me"> Remember me
+                            <input type="checkbox" name="_remember_me"> Se souvenir de moi
                         </label>
                     </div>
 
                     <button class="primary-button login-submit" type="submit">
-                        Sign in
+                        Se connecter
                     </button>
                 </form>
             </section>

@@ -30,7 +30,7 @@
                 <strong class="stat-value">{{ stats.genres }}</strong>
             </a>
             <a class="stat-card" href="{{ ea_url().setController('App\\Controller\\Admin\\ReviewCrudController').setAction('index') }}">
-                <span class="stat-label">Reviews</span>
+                <span class="stat-label">Avis</span>
                 <strong class="stat-value">{{ stats.reviews }}</strong>
             </a>
         </div>
@@ -70,11 +70,11 @@
 
             <section class="dashboard-section">
                 <div class="section-header">
-                    <h2>Dernières reviews</h2>
+                    <h2>Derniers avis</h2>
                     <a href="{{ ea_url().setController('App\\Controller\\Admin\\ReviewCrudController').setAction('index') }}">Modérer</a>
                 </div>
                 {% if recentReviews is empty %}
-                    <p class="empty">Aucune review enregistrée.</p>
+                    <p class="empty">Aucun avis enregistré.</p>
                 {% else %}
                     <table class="datagrid">
                         <thead>

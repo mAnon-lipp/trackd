@@ -76,7 +76,7 @@ final class DiaryController extends AbstractController
                 $entityManager->persist($review);
                 $entityManager->flush();
 
-                $this->addFlash('success', 'Album added to your diary.');
+                $this->addFlash('success', 'Album ajouté à votre journal.');
 
                 return $this->redirectToRoute('app_diary');
             }
@@ -119,7 +119,7 @@ final class DiaryController extends AbstractController
 
         $review = $reviewRepository->findOneBy(['id' => $id, 'user' => $user]);
         if (!$review instanceof Review) {
-            throw $this->createNotFoundException('Listening entry not found.');
+            throw $this->createNotFoundException('Écoute introuvable.');
         }
 
         $form = $this->createForm(DiaryEntryType::class, $review, ['is_edit' => true]);
@@ -129,7 +129,7 @@ final class DiaryController extends AbstractController
             $review->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
 
-            $this->addFlash('success', 'Diary entry updated.');
+            $this->addFlash('success', 'Écoute mise à jour.');
 
             return $this->redirectToRoute('app_diary');
         }

@@ -48,7 +48,7 @@
                 {% else %}
                     <ol class="track-rows">
                         {% for track in tracks %}
-                            <li><span class="track-number">{{ track.trackNumber }}</span><span class="track-title">{{ track.title }}{% if track.explicit %} <small>Explicit</small>{% endif %}</span><time>{{ (track.duration // 60)|format('%02d') }}:{{ (track.duration % 60)|format('%02d') }}</time></li>
+                            <li><span class="track-number">{{ track.trackNumber }}</span><span class="track-title">{{ track.title }}{% if track.explicit %} <small>Contenu explicite</small>{% endif %}</span><time>{{ (track.duration // 60)|format('%02d') }}:{{ (track.duration % 60)|format('%02d') }}</time></li>
                         {% endfor %}
                     </ol>
                 {% endif %}

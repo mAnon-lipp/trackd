@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}trackd — Discover music{% endblock %}
+{% block title %}trackd — Découvrez la musique{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
@@ -29,13 +29,13 @@
                             <span>{% for star in 1..5 %}{{ star <= featured_rating|round ? '★' : '☆' }}{% endfor %}</span> <strong>{{ featured_rating }}</strong> <small>{{ featured_review_count }} avis</small>
                         </div>{% endif %}
                         {% if app.user %}
-                            <p class="hero-copy">Bonjour {{ app.user.username ?: app.user.userIdentifier }}, retrouvez vos écoutes et continuez à enrichir votre diary.</p>
+                            <p class="hero-copy">Bonjour {{ app.user.username ?: app.user.userIdentifier }}, retrouvez vos écoutes et continuez à enrichir votre journal.</p>
                         {% else %}
                             <p class="hero-copy">Découvrez cet album dans le catalogue et partagez votre propre écoute avec la communauté.</p>
                         {% endif %}
                         <div class="hero-actions">
                             {% if app.user %}
-                                <a class="primary-button" href="{{ path('app_diary') }}">Ouvrir mon diary</a>
+                                <a class="primary-button" href="{{ path('app_diary') }}">Ouvrir mon journal</a>
                             {% else %}
                                 <a class="primary-button" href="{{ path('app_login') }}">Se connecter pour noter</a>
                             {% endif %}
@@ -45,7 +45,7 @@
                     </div>
                 </div>
                 {% else %}
-                <div class="hero-content hero-empty"><div class="featured-details"><p class="eyebrow">TRACKD</p><h1 id="featured-title">Votre musique, au même endroit.</h1><p class="hero-copy">Le catalogue est encore vide. {% if app.user %}Ajoutez votre premier album depuis votre diary.{% else %}Connectez-vous pour ajouter votre premier album.{% endif %}</p><a class="primary-button" href="{{ app.user ? path('app_diary') : path('app_login') }}">{{ app.user ? 'Ouvrir mon diary' : 'Se connecter' }}</a></div></div>
+                <div class="hero-content hero-empty"><div class="featured-details"><p class="eyebrow">TRACKD</p><h1 id="featured-title">Votre musique, au même endroit.</h1><p class="hero-copy">Le catalogue est encore vide. {% if app.user %}Ajoutez votre premier album depuis votre journal.{% else %}Connectez-vous pour ajouter votre premier album.{% endif %}</p><a class="primary-button" href="{{ app.user ? path('app_diary') : path('app_login') }}">{{ app.user ? 'Ouvrir mon journal' : 'Se connecter' }}</a></div></div>
                 {% endif %}
             </section>
 
@@ -130,7 +130,7 @@
         </main>
 
         <footer class="site-footer">
-            <span class="footer-brand"><img src="{{ asset('images/home/record-alt.svg') }}" alt=""> trackd · powered by MusicBrainz</span>
-            <nav aria-label="Footer navigation"><a href="#">About</a><a href="#">Privacy</a><a href="#">GDPR</a><a href="#">Moderation</a></nav>
+            <span class="footer-brand"><img src="{{ asset('images/home/record-alt.svg') }}" alt=""> trackd · données musicales par MusicBrainz</span>
+            <nav aria-label="Navigation de pied de page"><a href="#">À propos</a><a href="#">Confidentialité</a><a href="#">RGPD</a><a href="#">Modération</a></nav>
         </footer>
 {% endblock %}

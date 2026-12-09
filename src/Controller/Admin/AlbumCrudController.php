@@ -23,18 +23,18 @@ class AlbumCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            TextField::new('title'),
-            AssociationField::new('artist')
+            TextField::new('title', 'Titre'),
+            AssociationField::new('artist', 'Artiste')
                 ->autocomplete(),
-            AssociationField::new('genre')
+            AssociationField::new('genre', 'Genre')
                 ->autocomplete(),
-            TextField::new('label'),
-            ImageField::new('coverUrl')
+            TextField::new('label', 'Label'),
+            ImageField::new('coverUrl', 'Pochette')
                 ->setUploadDir('public/uploads/covers')
                 ->setBasePath('uploads/covers')
                 ->setUploadedFileNamePattern('[slug]-[uuid].[extension]'),
-            DateTimeField::new('releaseDate'),
-            DateTimeField::new('createdAt')
+            DateTimeField::new('releaseDate', 'Date de sortie'),
+            DateTimeField::new('createdAt', 'Ajouté le')
                 ->hideOnForm(),
             DateTimeField::new('deletedAt', 'Archivé le')
                 ->setRequired(false),

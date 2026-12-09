@@ -22,14 +22,14 @@
                     <div class="profile-avatar profile-avatar-placeholder" aria-hidden="true">{{ (profile_user.username ?: profile_user.userIdentifier)|first|upper }}</div>
                 {% endif %}
                 <div class="profile-intro">
-                    <p class="eyebrow">YOUR PROFILE</p>
+                    <p class="eyebrow">VOTRE PROFIL</p>
                     <h1 id="profile-title">{{ profile_user.username ?: profile_user.userIdentifier }}</h1>
                     <p>{{ profile_user.bio ?: 'Bienvenue sur trackd.' }}</p>
                 </div>
             </section>
 
             <details class="profile-edit" {% if profile_form.vars.submitted and not profile_form.vars.valid %}open{% endif %}>
-                <summary class="profile-edit-trigger" aria-label="Edit profile" title="Edit profile">
+                <summary class="profile-edit-trigger" aria-label="Modifier le profil" title="Modifier le profil">
                     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                         <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Zm11.5-13 1.5-1.5 2 2L17.5 9l-2-2Z"></path>
                     </svg>
@@ -37,8 +37,8 @@
                 <section class="profile-edit-card" aria-labelledby="edit-profile-title">
                     <div class="section-heading">
                         <div>
-                            <h2 id="edit-profile-title">Edit profile</h2>
-                            <p>Update your public profile information.</p>
+                            <h2 id="edit-profile-title">Modifier le profil</h2>
+                            <p>Mettez à jour les informations visibles sur votre profil.</p>
                         </div>
                     </div>
                     {{ form_start(profile_form, { attr: { class: 'profile-form' } }) }}
@@ -46,7 +46,7 @@
                         {{ form_row(profile_form.username) }}
                         {{ form_row(profile_form.bio) }}
                         {{ form_row(profile_form.avatar) }}
-                        <button class="primary-button" type="submit">Save changes</button>
+                        <button class="primary-button" type="submit">Enregistrer les modifications</button>
                     {{ form_end(profile_form) }}
                 </section>
             </details>
@@ -54,14 +54,14 @@
             <section class="profile-section" aria-labelledby="favorites-title">
                 <div class="section-heading">
                     <div>
-                        <h2 id="favorites-title">Favorite albums</h2>
-                        <p>Albums you marked as favorites</p>
+                        <h2 id="favorites-title">Albums favoris</h2>
+                        <p>Les albums que vous avez ajoutés à vos favoris</p>
                     </div>
                 </div>
                 {% if favorite_entries is empty %}
                     {% include 'components/empty_state.html.twig' with {
-                        title: 'No favorite albums yet.',
-                        message: 'Mark albums as favorites from your diary.'
+                        title: 'Aucun album favori pour le moment.',
+                        message: 'Ajoutez des albums à vos favoris depuis votre journal.'
                     } only %}
                 {% else %}
                     <div class="profile-album-grid">
@@ -76,7 +76,7 @@
                                         image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: '',
-                                        image_alt: entry.album.title ~ ' cover'
+                                        image_alt: 'Pochette de ' ~ entry.album.title
                                     } only %}
                                 {% else %}
                                     <div class="profile-album-placeholder" aria-hidden="true">♪</div>
@@ -92,14 +92,14 @@
             <section class="profile-section" aria-labelledby="recent-title">
                 <div class="section-heading">
                     <div>
-                        <h2 id="recent-title">Recently listened</h2>
-                        <p>Your four latest albums</p>
+                        <h2 id="recent-title">Écoutes récentes</h2>
+                        <p>Vos quatre derniers albums écoutés</p>
                     </div>
                 </div>
                 {% if recent_entries is empty %}
                     {% include 'components/empty_state.html.twig' with {
-                        title: 'No listening history yet.',
-                        message: 'Add an album to your diary to see it here.'
+                        title: 'Aucune écoute pour le moment.',
+                        message: 'Ajoutez un album à votre journal pour le retrouver ici.'
                     } only %}
                 {% else %}
                     <div class="profile-recent-list">
@@ -114,7 +114,7 @@
                                         image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: '',
-                                        image_alt: entry.album.title ~ ' cover'
+                                        image_alt: 'Pochette de ' ~ entry.album.title
                                     } only %}
                                 {% else %}
                                     <div class="profile-recent-placeholder" aria-hidden="true">♪</div>
@@ -122,15 +122,15 @@
                                 <span class="profile-recent-details">
                                     <strong>{{ entry.album.title }}</strong>
                                     <small>{{ entry.album.artist.name }}</small>
-                                    <span class="profile-recent-rating" aria-label="{{ entry.rating }} out of 5 stars">
+                                    <span class="profile-recent-rating" aria-label="Note : {{ entry.rating }} sur 5 étoiles">
                                         {% for star in 1..5 %}<span class="{{ star <= entry.rating ? 'is-filled' : '' }}">★</span>{% endfor %}
-                                        {% if entry.isFavorite %}<em>Favorite</em>{% endif %}
+                                        {% if entry.isFavorite %}<em>Favori</em>{% endif %}
                                     </span>
                                     {% if entry.comment %}
                                         <small class="profile-recent-comment">{{ entry.comment }}</small>
                                     {% endif %}
                                 </span>
-                                <time datetime="{{ entry.listenedAt|date('Y-m-d') }}">{{ entry.listenedAt|date('d M Y') }}</time>
+                                <time datetime="{{ entry.listenedAt|date('Y-m-d') }}">{{ entry.listenedAt|date('d/m/Y') }}</time>
                             {% if entry.album.deletedAt is null %}</a>{% else %}</div>{% endif %}
                         {% endfor %}
                     </div>

@@ -50,7 +50,7 @@ Dans `composer.json`, `easycorp/easyadmin-bundle` est requis avec `*`, alors que
 
 `MusicCatalogService::parseReleaseDate` accepte une date complète, une année ou année-mois ; les valeurs partielles sont converties respectivement au 1er janvier ou au premier jour du mois. Cela transforme une précision partielle en date complète et peut induire en erreur à l'affichage. Conserver la précision (année/mois/jour) ou afficher une année séparée serait plus juste.
 
-**Correction par rapport au rapport précédent :** une date absente (`null` ou chaîne vide) est déjà acceptée et enregistrée comme `null`. L'import peut encore échouer si MusicBrainz renvoie une date non vide dans un format inattendu. `MusicBrainzClient::findRelease()` ne demande qu'un seul résultat ; un résultat différent de l'édition recherchée peut expliquer une métadonnée manquante ou imprécise. La note de `check.md` mérite donc d'être vérifiée avec le résultat exact de l'API plutôt que d'être attribuée uniquement au parseur.
+**Correction par rapport au rapport précédent :** une date absente (`null` ou chaîne vide) est déjà acceptée et enregistrée comme `null`. L'import peut encore échouer si MusicBrainz renvoie une date non vide dans un format inattendu. `MusicBrainzClient::findRelease()` ne demande qu'un seul résultat ; un résultat différent de l'édition recherchée peut expliquer une métadonnée manquante ou imprécise. Ce cas doit être vérifié avec le résultat exact de l'API plutôt que d'être attribué uniquement au parseur.
 
 ### Résolution des artistes et albums externes
 
@@ -60,7 +60,11 @@ Les contrôles normalisés des noms d'artiste/genre et du couple titre-artiste s
 
 ### Création d'utilisateur dans EasyAdmin
 
-Le mot de passe du formulaire admin est facultatif. Lors de la création, `UserCrudController::persistEntity` hache la valeur de `password` même si elle est vide. Rendre ce champ requis à la création ou refuser explicitement un mot de passe absent ; en édition, conserver le comportement qui laisse le hachage inchangé quand le champ est vide.
+**Corrigé :** le champ mot de passe est requis et validé par `NotBlank` à la création. Il reste facultatif en édition ; un champ vide conserve le hash existant.
+
+### Langue de l'interface
+
+Le français est défini comme locale par défaut dans `config/packages/translation.yaml`, et les textes visibles, messages de validation, formulaires et libellés d'administration sont harmonisés en français.
 
 ### Associations et suppression
 
@@ -72,7 +76,7 @@ Le `Dockerfile` possède plusieurs étapes, dont une image de production minimal
 
 Le `Caddyfile` active Mercure et Vulcain et Compose transporte des variables Mercure, mais aucune intégration Mercure n'est déclarée dans `composer.json` et aucun usage applicatif n'a été trouvé dans `src/`. Si ces fonctions ne sont pas prévues, les retirer simplifierait le serveur, les variables et les exigences de secrets.
 
-## Ce qui est déjà fait par rapport à `check.md`
+## Fonctionnalités déjà mises en place
 
 - Le journal permet de choisir une note, d'ajouter un commentaire et de marquer un favori ; l'ajout et l'édition utilisent maintenant `DiaryEntryType`.
 - La route d'édition modifie la note, le commentaire et le favori ; la date écoutée et l'album ne sont toujours pas modifiables depuis ce formulaire.
@@ -85,8 +89,7 @@ Le `Caddyfile` active Mercure et Vulcain et Compose transporte des variables Mer
 3. Borner la dépendance EasyAdmin et remplacer les images flottantes.
 4. Ajouter des tests fonctionnels pour création/édition/pagination du journal et les deux parcours de connexion.
 5. Décider et tester la règle de visibilité des entrées supprimées, y compris les favoris dédupliqués.
-6. Vérifier la sélection MusicBrainz sur les albums ambigus et corriger le mot de passe admin facultatif.
-7. Nettoyer les repositories générés/commentés si souhaité ; aucun autre changement de structure important n'est nécessaire.
+6. Vérifier la sélection MusicBrainz sur les albums ambigus.
 
 ## Documentation Context7 consultée
 

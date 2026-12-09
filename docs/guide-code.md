@@ -109,7 +109,7 @@ Permet aux administrateurs de modifier une écoute. La création manuelle d'un a
 
 ### [UserCrudController.php](../src/Controller/Admin/UserCrudController.php)
 
-Gère le nom, l'adresse e-mail, les rôles et certains champs de dates d'un compte. Le mot de passe est un champ de formulaire de type password et n'est jamais affiché dans les listes. À la modification, un champ vide conserve le hash existant ; une nouvelle valeur est hachée. À la création, le champ est actuellement facultatif alors que la méthode de sauvegarde hache également une valeur vide : voir le point correspondant dans le [rapport d'analyse](rapport-analyse.md).
+Gère le nom, l'adresse e-mail, les rôles et certains champs de dates d'un compte. Le mot de passe est un champ de formulaire de type password et n'est jamais affiché dans les listes. À la création, `NotBlank` le rend obligatoire ; à la modification, le champ reste facultatif et une valeur vide conserve le hash existant. Une nouvelle valeur est hachée.
 
 ## 5. Entités : les objets enregistrés en base
 
@@ -207,7 +207,7 @@ Les requêtes personnelles ne filtrent actuellement pas toutes `deletedAt`; cett
 
 ### [TrackRepository.php](../src/Repository/TrackRepository.php)
 
-Repository Doctrine standard pour `Track`, sans méthode métier personnalisée pour l'instant. Il contient encore les exemples générés et commentés par MakerBundle.
+Repository Doctrine standard pour `Track`, sans méthode métier personnalisée pour l'instant.
 
 ### [UserRepository.php](../src/Repository/UserRepository.php)
 

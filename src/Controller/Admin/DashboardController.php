@@ -43,16 +43,16 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('App');
+            ->setTitle('Administration');
     }
 
     public function configureMenuItems(): iterable
     {
-        yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkTo(UserCrudController::class, 'Users', 'fa fa-users');
-        yield MenuItem::linkTo(ArtistCrudController::class, 'Artists', 'fa fa-user');
+        yield MenuItem::linkToDashboard('Tableau de bord', 'fa fa-home');
+        yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fa fa-users');
+        yield MenuItem::linkTo(ArtistCrudController::class, 'Artistes', 'fa fa-user');
         yield MenuItem::linkTo(GenreCrudController::class, 'Genres', 'fa fa-tags');
         yield MenuItem::linkTo(AlbumCrudController::class, 'Albums', 'fa fa-music');
-        yield MenuItem::linkTo(ReviewCrudController::class, 'Reviews', 'fa fa-star');
+        yield MenuItem::linkTo(ReviewCrudController::class, 'Avis', 'fa fa-star');
     }
 }

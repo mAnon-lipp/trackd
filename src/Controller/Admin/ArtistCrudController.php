@@ -21,12 +21,12 @@ class ArtistCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         return [
-            TextField::new('name'),
-            ImageField::new('imageUrl')
+            TextField::new('name', 'Nom'),
+            ImageField::new('imageUrl', 'Image')
                 ->setUploadDir('public/uploads/artists')
                 ->setBasePath('uploads/artists')
                 ->setUploadedFileNamePattern('[slug]-[uuid].[extension]'),
-            DateTimeField::new('createdAt')
+            DateTimeField::new('createdAt', 'Créé le')
                 ->hideOnForm(),
         ];
     }

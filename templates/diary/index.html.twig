@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Your diary — trackd{% endblock %}
+{% block title %}Mon journal — trackd{% endblock %}
 
 {% block stylesheets %}
     <link rel="stylesheet" href="{{ asset('styles/home.css') }}">
@@ -12,18 +12,18 @@
         <main class="diary-content">
             <section class="diary-intro" aria-labelledby="diary-title">
                 <div>
-                    <p class="eyebrow">YOUR MUSIC JOURNAL</p>
-                    <h1 id="diary-title">Diary</h1>
-                    <p>Keep track of the albums you listened to.</p>
+                    <p class="eyebrow">VOTRE JOURNAL MUSICAL</p>
+                    <h1 id="diary-title">Mon journal</h1>
+                    <p>Gardez une trace des albums que vous avez écoutés.</p>
                 </div>
-                <span class="diary-count">{{ total_entries }} {{ total_entries == 1 ? 'album' : 'albums' }} logged</span>
+                <span class="diary-count">{{ total_entries }} {{ total_entries == 1 ? 'écoute enregistrée' : 'écoutes enregistrées' }}</span>
             </section>
 
             <section class="diary-add-card" aria-labelledby="add-album-title">
                 <div class="section-heading">
                     <div>
-                        <h2 id="add-album-title">Add an album</h2>
-                        <p>What did you listen to?</p>
+                        <h2 id="add-album-title">Ajouter une écoute</h2>
+                        <p>Qu’avez-vous écouté ?</p>
                     </div>
                 </div>
 
@@ -36,60 +36,60 @@
 
                 {{ form_start(diary_form, {attr: {class: 'diary-form'}}) }}
                     <label class="diary-autocomplete-field" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}" data-autocomplete-type="artist">
-                        Artist
-                        {{ form_widget(diary_form.artist, {attr: {class: 'diary-artist-input', placeholder: 'e.g. Radiohead', autocomplete: 'off'}}) }}
+                        Artiste
+                        {{ form_widget(diary_form.artist, {attr: {class: 'diary-artist-input', placeholder: 'Ex. Radiohead', autocomplete: 'off'}}) }}
                         {{ form_errors(diary_form.artist) }}
                         <div class="autocomplete-results" role="listbox"></div>
                     </label>
                     <label class="diary-autocomplete-field" data-autocomplete-url="{{ path('api_catalog_autocomplete') }}" data-autocomplete-type="album">
                         Album
-                        {{ form_widget(diary_form.album, {attr: {class: 'diary-album-input', placeholder: 'e.g. In Rainbows', autocomplete: 'off'}}) }}
+                        {{ form_widget(diary_form.album, {attr: {class: 'diary-album-input', placeholder: 'Ex. In Rainbows', autocomplete: 'off'}}) }}
                         {{ form_errors(diary_form.album) }}
                         <div class="autocomplete-results" role="listbox"></div>
                     </label>
                     <label>
-                        Listened on
+                        Écouté le
                         {{ form_widget(diary_form.listenedAt) }}
                         {{ form_errors(diary_form.listenedAt) }}
                     </label>
                     <fieldset class="rating-field">
-                        <legend>Rating</legend>
+                        <legend>Note</legend>
                         <div class="star-rating">
                             {% for choice in diary_form.rating %}
                                 <label class="star-option">
                                     {{ form_widget(choice) }}
                                     <span aria-hidden="true">★</span>
-                                    <span class="visually-hidden">{{ loop.index }} star{{ loop.index == 1 ? '' : 's' }}</span>
+                                    <span class="visually-hidden">{{ loop.index }} étoile{{ loop.index == 1 ? '' : 's' }}</span>
                                 </label>
                             {% endfor %}
                         </div>
                         {{ form_errors(diary_form.rating) }}
                     </fieldset>
                     <label class="comment-field">
-                        Comment
-                        {{ form_widget(diary_form.comment, {attr: {rows: 2, placeholder: 'What did you think?'}}) }}
+                        Commentaire
+                        {{ form_widget(diary_form.comment, {attr: {rows: 2, placeholder: 'Qu’en avez-vous pensé ?'}}) }}
                         {{ form_errors(diary_form.comment) }}
                     </label>
                     <label class="favorite-field">
                         {{ form_widget(diary_form.isFavorite) }}
-                        Add to favorite albums
+                        Ajouter aux albums favoris
                     </label>
-                    <button class="primary-button" type="submit">Add to diary</button>
+                    <button class="primary-button" type="submit">Ajouter au journal</button>
                 {{ form_end(diary_form) }}
             </section>
 
             <section class="diary-list" aria-labelledby="recent-listens-title">
                 <div class="section-heading">
                     <div>
-                        <h2 id="recent-listens-title">Recent listens</h2>
-                        <p>Your listening history, newest first</p>
+                        <h2 id="recent-listens-title">Écoutes récentes</h2>
+                        <p>Votre historique d’écoute, de la plus récente à la plus ancienne</p>
                     </div>
                 </div>
 
                 {% if entries is empty %}
                     {% include 'components/empty_state.html.twig' with {
-                        title: 'No albums in your diary yet.',
-                        message: 'Add your first listen above to start your journal.'
+                        title: 'Aucune écoute dans votre journal pour le moment.',
+                        message: 'Ajoutez votre première écoute ci-dessus pour commencer votre journal.'
                     } only %}
                 {% else %}
                     <div class="diary-entries">
@@ -97,14 +97,14 @@
                             <article class="diary-entry">
                                 <div class="diary-entry-date">
                                     <strong>{{ entry.listenedAt|date('d') }}</strong>
-                                    <span>{{ entry.listenedAt|date('M Y') }}</span>
+                                    <span>{{ entry.listenedAt|date('m/Y') }}</span>
                                 </div>
                                 {% if entry.album.coverUrl %}
                                     {% include 'components/media_image.html.twig' with {
                                         image_url: entry.album.coverUrl,
                                         upload_directory: 'uploads/covers',
                                         image_class: 'diary-entry-cover',
-                                        image_alt: entry.album.title ~ ' cover'
+                                        image_alt: 'Pochette de ' ~ entry.album.title
                                     } only %}
                                 {% else %}
                                     <div class="diary-entry-cover diary-entry-cover-placeholder" aria-hidden="true">♪</div>
@@ -112,15 +112,15 @@
                                 <div class="diary-entry-details">
                                     <h3>{{ entry.album.title }}</h3>
                                     <p>{{ entry.album.artist.name }} · {{ entry.album.genre.name }}</p>
-                                    <div class="diary-entry-rating" aria-label="{{ entry.rating }} out of 5 stars">
+                                    <div class="diary-entry-rating" aria-label="Note : {{ entry.rating }} sur 5 étoiles">
                                         {% for star in 1..5 %}<span class="{{ star <= entry.rating ? 'is-filled' : '' }}">★</span>{% endfor %}
-                                        {% if entry.isFavorite %}<span class="favorite-badge">Favorite</span>{% endif %}
+                                        {% if entry.isFavorite %}<span class="favorite-badge">Favori</span>{% endif %}
                                     </div>
                                     {% if entry.comment %}
                                         <p class="diary-entry-comment">{{ entry.comment }}</p>
                                     {% endif %}
                                 </div>
-                                <a class="diary-edit-link" href="{{ path('app_diary_edit', {id: entry.id}) }}" aria-label="Edit {{ entry.album.title }}" title="Edit">
+                                <a class="diary-edit-link" href="{{ path('app_diary_edit', {id: entry.id}) }}" aria-label="Modifier {{ entry.album.title }}" title="Modifier">
                                     <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
                                         <path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Zm11.5-13 1.5-1.5 2 2L17.5 9l-2-2Z"></path>
                                     </svg>
@@ -131,13 +131,13 @@
                 {% endif %}
 
                 {% if total_pages > 1 %}
-                    <nav class="diary-pagination" aria-label="Diary pages">
+                    <nav class="diary-pagination" aria-label="Pages du journal">
                         {% if current_page > 1 %}
-                            <a rel="prev" href="{{ path('app_diary', {page: current_page - 1}) }}">Previous</a>
+                            <a rel="prev" href="{{ path('app_diary', {page: current_page - 1}) }}">Précédent</a>
                         {% endif %}
-                        <span>Page {{ current_page }} of {{ total_pages }}</span>
+                        <span>Page {{ current_page }} sur {{ total_pages }}</span>
                         {% if current_page < total_pages %}
-                            <a rel="next" href="{{ path('app_diary', {page: current_page + 1}) }}">Next</a>
+                            <a rel="next" href="{{ path('app_diary', {page: current_page + 1}) }}">Suivant</a>
                         {% endif %}
                     </nav>
                 {% endif %}

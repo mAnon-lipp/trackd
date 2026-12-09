@@ -22,34 +22,34 @@ class UserProfileFormType extends AbstractType
     {
         $builder
             ->add('username', TextType::class, [
-                'label' => 'Username',
+                'label' => 'Nom d’utilisateur',
                 'constraints' => [
-                    new NotBlank(message: 'Please enter a username.'),
+                    new NotBlank(message: 'Saisissez un nom d’utilisateur.'),
                     new Length(
                         min: 2,
                         max: 255,
-                        minMessage: 'Your username should be at least {{ limit }} characters.',
+                        minMessage: 'Votre nom d’utilisateur doit contenir au moins {{ limit }} caractères.',
                     ),
                 ],
             ])
             ->add('bio', TextareaType::class, [
-                'label' => 'Bio',
+                'label' => 'Biographie',
                 'required' => false,
                 'attr' => ['rows' => 4],
                 'constraints' => [
-                    new Length(max: 2000, maxMessage: 'Your bio cannot exceed {{ limit }} characters.'),
+                    new Length(max: 2000, maxMessage: 'Votre biographie ne peut pas dépasser {{ limit }} caractères.'),
                 ],
             ])
             ->add('avatar', FileType::class, [
-                'label' => 'Avatar',
+                'label' => 'Photo de profil',
                 'mapped' => false,
                 'required' => false,
-                'help' => 'JPG, PNG, GIF or WEBP, 2 MB maximum.',
+                'help' => 'JPG, PNG, GIF ou WEBP, 2 Mo maximum.',
                 'constraints' => [
                     new File(
                         maxSize: '2M',
                         mimeTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'],
-                        mimeTypesMessage: 'Please upload a valid image.',
+                        mimeTypesMessage: 'Téléversez une image valide.',
                     ),
                 ],
             ]);
