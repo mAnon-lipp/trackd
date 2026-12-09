@@ -12,6 +12,14 @@ docker compose up --build --wait
 
 Le fichier `compose.override.yaml` est chargé automatiquement en développement. Ouvre ensuite [https://localhost](https://localhost) et accepte le certificat TLS local de Caddy. phpMyAdmin est disponible sur [http://localhost:8080](http://localhost:8080).
 
+Pour remplir le catalogue avec des données de départ, lance le seed depuis un autre terminal après le démarrage :
+
+```powershell
+docker compose exec php php bin/console app:seed-musicbrainz
+```
+
+Cette commande importe une sélection d'albums depuis MusicBrainz et nécessite un accès à Internet. Pour un import plus rapide, limite le nombre d'albums, par exemple avec `--limit=5`. Les artistes et albums déjà présents sont réutilisés.
+
 Pour arrêter les conteneurs :
 
 ```powershell
@@ -19,8 +27,6 @@ docker compose down
 ```
 
 Les données MySQL sont stockées dans le volume `database_data`. `docker compose down` ne supprime pas ce volume.
-
-> **Avant toute exposition sur Internet :** le fichier `.env` est suivi par Git et contient des paramètres de connexion. Considère toute valeur sensible qui s'y trouve comme divulguée : renouvelle-la et utilise des secrets fournis hors du dépôt. Le rapport d'analyse détaille aussi les points à vérifier pour la production.
 
 ## Ce que fait l'application
 
