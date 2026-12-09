@@ -13,7 +13,14 @@
                 <div class="hero-overlay"></div>
                 {% if featured_album %}
                 <div class="hero-content">
-                    {% if featured_album.coverUrl %}<img class="featured-cover" src="{{ featured_album.coverUrl }}" alt="{{ featured_album.title }}">{% else %}<div class="featured-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}
+                    {% if featured_album.coverUrl %}
+                        {% include 'components/media_image.html.twig' with {
+                            image_url: featured_album.coverUrl,
+                            upload_directory: 'uploads/covers',
+                            image_class: 'featured-cover',
+                            image_alt: featured_album.title
+                        } only %}
+                    {% else %}<div class="featured-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}
                     <div class="featured-details">
                         <p class="eyebrow">DERNIER ALBUM AJOUTÉ{% if featured_album.genre %} <span>·</span> <em>{{ featured_album.genre.name }}</em>{% endif %}</p>
                         <h1 id="featured-title">{{ featured_album.title }}</h1>
@@ -52,11 +59,24 @@
                 <div class="community-grid">
                     {% for review in community_reviews %}
                         <article class="community-card">
-                            <a href="{{ path('catalog_album_detail', {id: review.albumId.id}) }}">{% if review.albumId.coverUrl %}<img class="community-cover" src="{{ review.albumId.coverUrl }}" alt="{{ review.albumId.title }}">{% else %}<div class="community-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}</a>
+                            <a href="{{ path('catalog_album_detail', {id: review.albumId.id}) }}">{% if review.albumId.coverUrl %}
+                                {% include 'components/media_image.html.twig' with {
+                                    image_url: review.albumId.coverUrl,
+                                    upload_directory: 'uploads/covers',
+                                    image_class: 'community-cover',
+                                    image_alt: review.albumId.title
+                                } only %}
+                            {% else %}<div class="community-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}</a>
                             <div class="community-card-body">
                                 <h3>{{ review.albumId.title }}</h3>
                                 <p class="muted">{{ review.albumId.artist.name }}</p>
-                                <div class="reviewer">{% if review.userId.avatarUrl %}<img src="{{ review.userId.avatarUrl }}" alt="">{% else %}<span aria-hidden="true">●</span>{% endif %}<span>{{ review.userId.username }}</span><time>{{ review.createdAt|date('d/m/Y') }}</time></div>
+                                <div class="reviewer">{% if review.userId.avatarUrl %}
+                                    {% include 'components/media_image.html.twig' with {
+                                        image_url: review.userId.avatarUrl,
+                                        upload_directory: 'uploads/avatars',
+                                        image_alt: ''
+                                    } only %}
+                                {% else %}<span aria-hidden="true">●</span>{% endif %}<span>{{ review.userId.username }}</span><time>{{ review.createdAt|date('d/m/Y') }}</time></div>
                                 <div class="mini-rating" aria-label="{{ review.rating }} sur 5">
                                     {% for star in 1..5 %}
                                         {% if star <= review.rating %}★{% else %}<span>☆</span>{% endif %}
@@ -87,7 +107,14 @@
                     {% for album in popular_albums %}
                         <article class="popular-card">
                             <div class="rank">{{ loop.index }}</div>
-                            <a href="{{ path('catalog_album_detail', {id: album.id}) }}">{% if album.coverUrl %}<img src="{{ album.coverUrl }}" alt="{{ album.title }}">{% else %}<div class="popular-cover-placeholder album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}</a>
+                            <a href="{{ path('catalog_album_detail', {id: album.id}) }}">{% if album.coverUrl %}
+                                {% include 'components/media_image.html.twig' with {
+                                    image_url: album.coverUrl,
+                                    upload_directory: 'uploads/covers',
+                                    image_class: '',
+                                    image_alt: album.title
+                                } only %}
+                            {% else %}<div class="popular-cover-placeholder album-detail-cover-placeholder" aria-hidden="true">♪</div>{% endif %}</a>
                             <h3>{{ album.title }}</h3>
                             <p>{{ album.artist.name }}</p>
                         </article>

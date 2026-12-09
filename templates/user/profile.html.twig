@@ -12,7 +12,12 @@
 
             <section class="profile-header" aria-labelledby="profile-title">
                 {% if profile_user.avatarUrl %}
-                    <img class="profile-avatar" src="{{ profile_user.avatarUrl }}" alt="Avatar de {{ profile_user.username }}">
+                    {% include 'components/media_image.html.twig' with {
+                        image_url: profile_user.avatarUrl,
+                        upload_directory: 'uploads/avatars',
+                        image_class: 'profile-avatar',
+                        image_alt: 'Avatar de ' ~ profile_user.username
+                    } only %}
                 {% else %}
                     <div class="profile-avatar profile-avatar-placeholder" aria-hidden="true">{{ (profile_user.username ?: profile_user.userIdentifier)|first|upper }}</div>
                 {% endif %}
@@ -63,7 +68,12 @@
                         {% for entry in favorite_entries %}
                             <a class="profile-album-card" href="{{ path('catalog_album_detail', {id: entry.albumId.id}) }}">
                                 {% if entry.albumId.coverUrl %}
-                                    <img src="{{ entry.albumId.coverUrl }}" alt="{{ entry.albumId.title }} cover">
+                                    {% include 'components/media_image.html.twig' with {
+                                        image_url: entry.albumId.coverUrl,
+                                        upload_directory: 'uploads/covers',
+                                        image_class: '',
+                                        image_alt: entry.albumId.title ~ ' cover'
+                                    } only %}
                                 {% else %}
                                     <div class="profile-album-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}
@@ -92,7 +102,12 @@
                         {% for entry in recent_entries %}
                             <a class="profile-recent-item" href="{{ path('catalog_album_detail', {id: entry.albumId.id}) }}">
                                 {% if entry.albumId.coverUrl %}
-                                    <img src="{{ entry.albumId.coverUrl }}" alt="{{ entry.albumId.title }} cover">
+                                    {% include 'components/media_image.html.twig' with {
+                                        image_url: entry.albumId.coverUrl,
+                                        upload_directory: 'uploads/covers',
+                                        image_class: '',
+                                        image_alt: entry.albumId.title ~ ' cover'
+                                    } only %}
                                 {% else %}
                                     <div class="profile-recent-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}

@@ -61,7 +61,12 @@
 
                     {% if entry.albumId.coverUrl %}
                         <aside class="diary-edit-cover">
-                            <img src="{{ entry.albumId.coverUrl }}" alt="{{ entry.albumId.title }} cover">
+                            {% include 'components/media_image.html.twig' with {
+                                image_url: entry.albumId.coverUrl,
+                                upload_directory: 'uploads/covers',
+                                image_class: '',
+                                image_alt: entry.albumId.title ~ ' cover'
+                            } only %}
                         </aside>
                     {% endif %}
                 </div>

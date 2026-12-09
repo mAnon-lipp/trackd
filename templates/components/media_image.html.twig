@@ -1,0 +1,8 @@
+{% if image_url starts with 'http://' or image_url starts with 'https://' or image_url starts with '//' %}
+    {% set image_src = image_url %}
+{% elseif image_url starts with '/' %}
+    {% set image_src = asset(image_url|trim('/')) %}
+{% else %}
+    {% set image_src = asset(upload_directory ~ '/' ~ image_url) %}
+{% endif %}
+<img{% if image_class|default('') %} class="{{ image_class }}"{% endif %} src="{{ image_src }}" alt="{{ image_alt|default('') }}">

@@ -27,7 +27,14 @@
                 <div class="catalog-grid">
                     {% for album in albums %}
                         <a class="catalog-card" href="{{ path('catalog_album_detail', {id: album.id}) }}">
-                            {% if album.coverUrl %}<img src="{{ album.coverUrl }}" alt="{{ album.title }}">{% else %}<div class="catalog-cover-placeholder">♪</div>{% endif %}
+                            {% if album.coverUrl %}
+                                {% include 'components/media_image.html.twig' with {
+                                    image_url: album.coverUrl,
+                                    upload_directory: 'uploads/covers',
+                                    image_class: '',
+                                    image_alt: album.title
+                                } only %}
+                            {% else %}<div class="catalog-cover-placeholder">♪</div>{% endif %}
                             <div><h2>{{ album.title }}</h2><p>{{ album.artist.name }}</p><small>{{ album.genre.name }}{% if album.releaseDate %} · {{ album.releaseDate|date('Y') }}{% endif %}</small></div>
                         </a>
                     {% endfor %}

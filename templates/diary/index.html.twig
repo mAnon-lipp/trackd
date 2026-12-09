@@ -100,7 +100,12 @@
                                     <span>{{ entry.listenedAt|date('M Y') }}</span>
                                 </div>
                                 {% if entry.albumId.coverUrl %}
-                                    <img class="diary-entry-cover" src="{{ entry.albumId.coverUrl }}" alt="{{ entry.albumId.title }} cover">
+                                    {% include 'components/media_image.html.twig' with {
+                                        image_url: entry.albumId.coverUrl,
+                                        upload_directory: 'uploads/covers',
+                                        image_class: 'diary-entry-cover',
+                                        image_alt: entry.albumId.title ~ ' cover'
+                                    } only %}
                                 {% else %}
                                     <div class="diary-entry-cover diary-entry-cover-placeholder" aria-hidden="true">♪</div>
                                 {% endif %}

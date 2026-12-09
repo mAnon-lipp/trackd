@@ -84,7 +84,12 @@
                             <article class="community-card">
                                 <a href="{{ path('catalog_album_detail', {id: review.albumId.id}) }}">
                                     {% if review.albumId.coverUrl %}
-                                        <img class="community-cover" src="{{ review.albumId.coverUrl }}" alt="{{ review.albumId.title }}">
+                                        {% include 'components/media_image.html.twig' with {
+                                            image_url: review.albumId.coverUrl,
+                                            upload_directory: 'uploads/covers',
+                                            image_class: 'community-cover',
+                                            image_alt: review.albumId.title
+                                        } only %}
                                     {% else %}
                                         <div class="community-cover album-detail-cover-placeholder" aria-hidden="true">♪</div>
                                     {% endif %}
@@ -93,7 +98,13 @@
                                     <h3>{{ review.albumId.title }}</h3>
                                     <p class="muted">{{ review.albumId.artist.name }}</p>
                                     <div class="reviewer">
-                                        {% if review.userId.avatarUrl %}<img src="{{ review.userId.avatarUrl }}" alt="">{% else %}<span aria-hidden="true">●</span>{% endif %}
+                                        {% if review.userId.avatarUrl %}
+                                            {% include 'components/media_image.html.twig' with {
+                                                image_url: review.userId.avatarUrl,
+                                                upload_directory: 'uploads/avatars',
+                                                image_alt: ''
+                                            } only %}
+                                        {% else %}<span aria-hidden="true">●</span>{% endif %}
                                         <span>{{ review.userId.username }}</span>
                                         <time>{{ review.createdAt|date('d/m/Y') }}</time>
                                     </div>
